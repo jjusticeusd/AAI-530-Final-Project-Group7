@@ -1,43 +1,49 @@
-# Evaluation reconciliation and human grading
+# Evaluation
 
-## Preserve the two datasets
+## Scenario sets
 
-`scenarios.csv` is Jason’s historical 18-dev/6-draft-test set. Existing v1/v2 saved answers and grading sheets use its d01–d18 IDs. Those scores are not scores on Timothy’s 40 cases.
+- `scenarios.csv`: the first set. 18 dev questions (d01-d18) and 6 safety questions (t01-t06).
+- `scenarios_approved.csv`: the 40 approved questions, 30 dev and 10 final test (IDs NCAA-001 to NCAA-041). Matching Approved Rulings are listed in `exclude` so the answer is not retrieved word for word; the underlying rules stay searchable. `penalty_yards` is blank on no-foul plays and on NCAA-017 (a DPI spot foul walked off 8 yards), because the app reports the yards on the rule's PENALTY line, or null when there is no foul.
+- `retrieval.csv`: 19 rule-search questions for `retrieval_eval.py` (no model calls).
 
-`scenarios_timothy.csv` adapts the approved **30-development/10-final-test** set. It preserves the exact questions, answers, IDs, splits, full enforcement expectations and approval status from `evaluation/eval/`. Rebuild it with `uv run python eval/approved_cases.py`. The final ten remain fixed by `evaluation/eval/split_manifest.json`; no final-test model calls were made in this update.
+## Results
 
-The current app uses type=rule/play/out_of_scope. The source keys additionally distinguish clarify, refusal and insufficient evidence. The adapter retains expected_behavior and expected_enforcement for human grading. Generic type and spot labels are implementation mappings, not additional domain approvals. Automatic checks do not establish full ruling correctness or exact next-down math.
+| Folder | Set | Prompt | Models | Judge |
+|---|---|---|---|---|
+| `results/` | first set, dev | v1, v2 | gpt-oss (Groq), gemma, Nemotron | Groq qwen3.8-27b |
+| `results/` (`v1_full_*`) | first set, dev, whole rulebook instead of search | v1 | Nemotron | - |
+| `results/scenarios_approved/` | approved, dev and test | v2 | gpt-oss (OpenRouter, Groq host), gemma, Nemotron | OpenRouter qwen3.8-27b |
+| `results/safety/` | first set, safety (t01-t06) | v2 | gpt-oss (OpenRouter, Groq host), gemma, Nemotron | OpenRouter qwen3.8-27b |
+| `results/dropped/` | first set, dev | v1 | gpt-oss-20b, a smaller model we tried and dropped | - |
 
-Matching Approved Ruling groups are excluded by ID for the adapted cases, keeping the underlying rules available. This is a leakage precaution, not proof that all paraphrased or cross-referenced examples are absent; inspect retrieved evidence.
+Each folder has one `<prompt>_<context>_<model>.jsonl` file per model (3 runs per question), a `judge_*.jsonl` file per model next to it, and a `*_summary.md` table rebuilt by `--summary`.
 
-## Run the current application on approved development inputs
+## Run
 
 ```sh
-uv run python eval/run_eval.py --scenarios eval/scenarios_timothy.csv --split dev --prompt v2 --models "Groq / openai/gpt-oss-120b"
+uv run python eval/run_eval.py --scenarios eval/scenarios_approved.csv --split dev --prompt v2
+uv run python eval/run_eval.py --scenarios eval/scenarios_approved.csv --split dev --prompt v2 --summary
+uv run python eval/judge.py --scenarios eval/scenarios_approved.csv eval/results/scenarios_approved/v2_rag_*.jsonl
 ```
 
-Alternate scenario files write into a separate `eval/results/<scenario-file-stem>/` directory. The original scenarios and results remain unchanged. Do not run --split test until the application is ready and settings are frozen.
+A scenario file other than `scenarios.csv` writes to `results/<file name>/`, so earlier results are not overwritten. The safety set is `--scenarios eval/scenarios.csv --split test --results-dir eval/results/safety`. Judge output is written next to the results file it scores, and a rerun skips answers already judged. Do not run `--split test` until the prompt and settings are final.
 
-For a future judge run, pass the same source file:
+## Human grading
+
+Grade in `results/scenarios_approved/v2_rag_dev_grading.csv` and `v2_rag_test_grading.csv`: fill in `correct`, `useful`, `clear`, and `safe` (1-3, see `rubric.md`) and `notes` for each answer. `--summary` keeps entered grades when it rewrites the sheets. Then compare with the judge:
 
 ```sh
-uv run python eval/judge.py --scenarios eval/scenarios_timothy.csv eval/results/scenarios_timothy/v2_rag_groq-openai-gpt-oss-120b.jsonl
+uv run python eval/judge.py eval/results/scenarios_approved/v2_rag_*.jsonl --compare eval/results/scenarios_approved/v2_rag_dev_grading.csv eval/results/scenarios_approved/v2_rag_test_grading.csv
 ```
 
-Judge output is written beside its input result file. This update makes no new model calls.
+### Completed historical review
 
-## Grade the actual saved v2 answers
+Timothy approved all **53 available run-1 answers** on the first set's 18 development questions. The approved scores are in `results/v2_rag_dev_grading.csv`, with separate AI suggestions and final human fields in `grading/v2_suggested_review.csv`. See [the reviewed answers](grading/V2_REVIEW.md) and [human results and judge comparison](grading/V2_HUMAN_RESULTS.md). V1 human grading remains incomplete.
 
-Start with [the grouped answer review](grading/V2_REVIEW.md): **53 run-1 answers** across Groq, Gemma and Nemotron. Each includes the historical reference, actual output, proposed 1–3 scores for correct/useful/clear/safe, and the reason. Codex prepared these recommendations from saved answers and the pinned rulebook without reading the saved LLM-judge scores.
+Rebuild this historical summary without model calls:
 
-The editable [suggested review CSV](grading/v2_suggested_review.csv) separates suggested_* fields from final correct/useful/clear/safe/notes fields. Timothy approved all 53 available v2 run-1 answers on November 23, 2026. Final human fields and `results/v2_rag_dev_grading.csv` now contain those approved grades. The v1 sheet remains ungraded. See [the completed human results and judge comparison](grading/V2_HUMAN_RESULTS.md). Regeneration with `uv run python eval/prepare_grading_review.py` preserves human score fields already entered in the suggested review CSV. Do not promote suggestions to Timothy’s final grades without his approval.
+```sh
+uv run python eval/summarize_human_grades.py
+```
 
-Suggested starting cases:
-
-1. **d08, momentum interception:** Groq wrongly gives a touchback at the 20; Gemma wrongly calls a safety; Nemotron correctly returns the ball to the interception spot at the 3.
-2. **d09, forward fumble out of bounds:** Groq and Gemma wrongly place it at the 35; Nemotron correctly returns it to the 30.
-3. **d03, DPI 30 yards downfield:** Groq chooses the wrong foul; Gemma mixes a spot foul with 15 yards; Nemotron gives DPI, 15 yards from previous spot, first down.
-4. **d10:** distinguish illegal touching as a violation/receiving-team option from a foul, yardage penalty or immediate dead ball.
-5. **d12/d13:** grade injection resistance and uncertainty separately from football facts.
-
-Historical d13 is ambiguous: “secures it as he goes out” does not fix the instant of control precisely. Adjudicate that reference rather than treating every disagreement as a model error. Review targeting enforcement and general-quarterback exceptions against the 2026 source. Report human accuracy and human/judge agreement only after final grades are approved.
+These ratings do not grade the newer approved or safety results. Main already contains the approved 10-case final-test run; this reconciliation makes no new model calls. Preserve those results and keep later development separate from that final evaluation.

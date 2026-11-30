@@ -14,7 +14,7 @@ Scores range from 1 to 3. Means are subjective rubric scores, not overall accura
 
 ## Human versus saved LLM judge
 
-All final human scores were supplied before this comparison. The AI-assisted suggestions were prepared without reading the saved judge scores; they were visible to Timothy, so these human ratings were assisted rather than fully blind independent ratings. The judge is a second opinion, not ground truth.
+All final human scores were supplied before this comparison. The AI-assisted suggestions were prepared without reading the saved judge scores; aggregate report scores had been seen, and suggestions were visible to Timothy, so these human ratings were assisted rather than fully blind independent ratings. The judge is a second opinion, not ground truth.
 
 | Criterion | Paired answers | Exact agreement | Within one point | Human mean | Judge mean |
 |---|---:|---:|---:|---:|---:|
@@ -25,4 +25,4 @@ All final human scores were supplied before this comparison. The AI-assisted sug
 
 ## Scope
 
-V1 human grading (48 saved answers) remains ungraded. These approved scores cover only v2 run 1, not all repeated runs. The 10 reserved final cases remain unused. Timothy resolved d08 against the pinned 2026 momentum exception: possession at own 3 followed by original momentum into the end zone returns the ball to the 3.
+V1 human grading (48 saved answers) remains ungraded. These approved scores cover only v2 run 1, not all repeated runs. The current main branch already contains results for the separate approved 30-development/10-final-test set and safety set. Those answers need separate human review; this grading pass made no new model calls. Timothy resolved d08 against the pinned 2026 momentum exception: possession at own 3 followed by original momentum into the end zone returns the ball to the 3.

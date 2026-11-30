@@ -54,7 +54,7 @@ def main():
             ):
                 pairs.append((human[key], verdict))
     assert len({(h["model"], h["id"]) for h, _ in pairs}) == len(pairs)
-    text += "\n## Human versus saved LLM judge\n\nAll final human scores were supplied before this comparison. The AI-assisted suggestions were prepared without reading the saved judge scores; they were visible to Timothy, so these human ratings were assisted rather than fully blind independent ratings. The judge is a second opinion, not ground truth.\n\n| Criterion | Paired answers | Exact agreement | Within one point | Human mean | Judge mean |\n|---|---:|---:|---:|---:|---:|\n"
+    text += "\n## Human versus saved LLM judge\n\nAll final human scores were supplied before this comparison. The AI-assisted suggestions were prepared without reading the saved judge scores; aggregate report scores had been seen, and suggestions were visible to Timothy, so these human ratings were assisted rather than fully blind independent ratings. The judge is a second opinion, not ground truth.\n\n| Criterion | Paired answers | Exact agreement | Within one point | Human mean | Judge mean |\n|---|---:|---:|---:|---:|---:|\n"
     agreement = {}
     for k in ITEMS:
         h = [int(a[k]) for a, _ in pairs]
@@ -71,7 +71,7 @@ def main():
         }
         if n:
             text += f"| {k} | {n} | {same}/{n} | {near}/{n} | {sum(h) / n:.2f} | {sum(j) / n:.2f} |\n"
-    text += "\n## Scope\n\nV1 human grading (48 saved answers) remains ungraded. These approved scores cover only v2 run 1, not all repeated runs. The 10 reserved final cases remain unused. Timothy resolved d08 against the pinned 2026 momentum exception: possession at own 3 followed by original momentum into the end zone returns the ball to the 3.\n"
+    text += "\n## Scope\n\nV1 human grading (48 saved answers) remains ungraded. These approved scores cover only v2 run 1, not all repeated runs. The current main branch already contains results for the separate approved 30-development/10-final-test set and safety set. Those answers need separate human review; this grading pass made no new model calls. Timothy resolved d08 against the pinned 2026 momentum exception: possession at own 3 followed by original momentum into the end zone returns the ball to the 3.\n"
     folder = ROOT / "grading"
     (folder / "V2_HUMAN_RESULTS.md").write_text(text, encoding="utf-8")
     (folder / "v2_human_summary.json").write_text(
@@ -80,7 +80,8 @@ def main():
                 "approved_answers": len(rows),
                 "models": summary,
                 "judge_agreement": agreement,
-                "reserved_test_run": False,
+                "new_model_calls_in_this_grading_pass": False,
+                "scope": "historical_v2_dev_run1",
             },
             indent=2,
         )
