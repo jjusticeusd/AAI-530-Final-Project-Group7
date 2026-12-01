@@ -36,7 +36,7 @@ Team split is still open. Each week lists tasks for both options:
 |---|---|---|
 | Streamlit app (chat, sidebar model picker, citations panel, review flag), run with uv. Done | Jason | Both |
 | Eval script and the first run: exact match on call/yards/spot, citation check, consistency, latency. Done: three models (one per provider), 1 run each, `eval/results/v1_rag_dev_summary.md`. v1 has one run, so it shows no consistency score; v2 runs 3 times | Jason | Both |
-| Review the 1-3 rubric draft (`eval/rubric.md`: correct, useful, clear, safe), grade the first run before seeing any judge scores, and list the failures. The sheet is ready: `eval/results/v1_rag_dev_grading.csv` | Timothy | Both |
+| Review the 1-3 rubric draft (`eval/rubric.md`: correct, useful, clear, safe), grade the answers without seeing the judge's scores, and list the failures. Done 11/23 for the first set's v2 run (53 answers, AI-assisted, `eval/results/v2_rag_dev_grading.csv`) | Timothy | Both |
 | Prompt v2 from the dev-set failures only, then save both runs. Started: `referee/prompts/v2.md` and rule-search fixes | Both | Both |
 | **Submit the M5 check-in.** Individual A5.1 is also due 11/23 | Both | Both |
 
@@ -45,7 +45,7 @@ Team split is still open. Each week lists tasks for both options:
 | Task | Option 1 | Option 2 |
 |---|---|---|
 | Final eval on the test set and comparison table (hosted vs local: accuracy, citations, consistency, latency, cost, local model memory and quantization). Runs done 11/22 for all three models (`eval/results/scenarios_approved/`, `eval/results/safety/`) and in the report; gpt-oss ran through OpenRouter pinned to Groq because the Groq free tier was too slow | Jason | Both |
-| LLM judge (Groq `qwen/qwen3.8-27b`, a different family from the eval models) scores the same answers with Timothy's rubric; compare with his grades (`eval/judge.py --compare`). Judge scores done for gemma and Nemotron on the approved and safety sets; the comparison waits on Timothy's grades | Jason | Both |
+| LLM judge (`qwen/qwen3.8-27b`, a different family from the eval models) scores the same answers with Timothy's rubric; compare with his grades (`eval/judge.py --compare`). Done for all three models on every set. First-set agreement is in the report (correct: 38/53 same score); the approved-set comparison waits on Timothy's grades | Jason | Both |
 | README and project documentation | Jason (tech), Timothy (users, football) | Both |
 | Prompt and testing appendix | Both | Both |
 | AI use and ethics reflection | Both | Both |
@@ -56,6 +56,7 @@ Team split is still open. Each week lists tasks for both options:
 
 | Task | Option 1 | Option 2 |
 |---|---|---|
+| Grade the approved-set sheets (`eval/results/scenarios_approved/v2_rag_test_grading.csv` first, then dev) by Wed 12/2, then fill the agreement numbers in the report and presentation | Timothy grades, Jason updates docs | Both |
 | Fixes, re-record if needed, fresh-clone test of the README, and check the git history for keys or the PDF | Both | Both |
 | Check every rubric item against `docs/planning/Final_Project_71_Design_an_LLM_Application.md` in the team repo | Both | Both |
 | **Submit the final project as team lead (12/7)** | Jason | Jason |

@@ -22,7 +22,7 @@ The spec asks the intro to cover each of these:
 - Ask gemma one question in the 5 minutes before step 6. The first answer after it unloads takes about 19 seconds instead of 5.
 - Make sure no eval or judge run is going, so the summary step shows final numbers.
 - Open `referee/prompts/v2.md` and `eval/scenarios_approved.csv` in the editor, and have a terminal ready in the repo.
-- Human grading is complete for 53 historical development answers, with results in `eval/grading/V2_HUMAN_RESULTS.md`. The newer approved and safety sheets remain ungraded. For the historical comparison, use `uv run python eval/summarize_human_grades.py`. Show an approved-set human/judge comparison only after those separate grades are complete.
+- Human grades: the first set is done (`eval/grading/V2_HUMAN_RESULTS.md`). If the approved-set sheets are graded by recording day, use the approved `--compare` in step 8. If not, use the first-set compare from `eval/README.md` instead.
 - Commit before recording. The summary command rewrites the summary and grading files (entered grades are kept), so a commit shows if anything shifts.
 
 ### Script

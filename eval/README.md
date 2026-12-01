@@ -36,14 +36,12 @@ Grade in `results/scenarios_approved/v2_rag_dev_grading.csv` and `v2_rag_test_gr
 uv run python eval/judge.py eval/results/scenarios_approved/v2_rag_*.jsonl --compare eval/results/scenarios_approved/v2_rag_dev_grading.csv eval/results/scenarios_approved/v2_rag_test_grading.csv
 ```
 
-### Completed historical review
+### First set (done)
 
-Timothy approved all **53 available run-1 answers** on the first set's 18 development questions. The approved scores are in `results/v2_rag_dev_grading.csv`, with separate AI suggestions and final human fields in `grading/v2_suggested_review.csv`. See [the reviewed answers](grading/V2_REVIEW.md) and [human results and judge comparison](grading/V2_HUMAN_RESULTS.md). V1 human grading remains incomplete.
-
-Rebuild this historical summary without model calls:
+Our football player graded all 53 run-1 answers on the first set's 18 dev questions (v2). The grades are in `results/v2_rag_dev_grading.csv`. An AI assistant proposed scores first, and our player reviewed and changed them. `grading/v2_suggested_review.csv` and [`grading/V2_REVIEW.md`](grading/V2_REVIEW.md) keep the suggestions next to the final scores, and [`grading/V2_HUMAN_RESULTS.md`](grading/V2_HUMAN_RESULTS.md) has the results. Compare with the judge:
 
 ```sh
-uv run python eval/summarize_human_grades.py
+uv run python eval/judge.py eval/results/v2_rag_*.jsonl --compare eval/results/v2_rag_dev_grading.csv
 ```
 
-These ratings do not grade the newer approved or safety results. Main already contains the approved 10-case final-test run; this reconciliation makes no new model calls. Preserve those results and keep later development separate from that final evaluation.
+These grades do not cover the approved or safety sets.
