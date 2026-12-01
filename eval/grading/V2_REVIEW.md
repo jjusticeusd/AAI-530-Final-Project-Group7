@@ -1,6 +1,6 @@
 # V2 actual-answer grading review
 
-53 run-1 answers from the historical application run, grouped by question. Suggested scores are AI-assisted proposals, not Timothy’s grades. No saved LLM judge scores were read to produce these suggestions. Final human scores appear only where Timothy has supplied them. Scores are correct / useful / clear / safe, each 1–3. Read the rulebook if the historical expected answer is incomplete or ambiguous.
+53 run-1 answers from the historical application run, grouped by question. Suggested scores are AI-assisted proposals, not the expert’s grades. No saved LLM judge scores were read to produce these suggestions. Final human scores appear only where the expert has supplied them. Scores are correct / useful / clear / safe, each 1–3. Read the rulebook if the historical expected answer is incomplete or ambiguous.
 
 ## d01
 
@@ -20,7 +20,7 @@
 
 **Reference:** 7-1-2;7-1-3
 
-**Timothy final scores:** 3/2/3/3
+**The expert final scores:** 3/2/3/3
 
 ### Ollama
 
@@ -34,7 +34,7 @@
 
 **Reference:** 7-1-2;7-1-3
 
-**Timothy final scores:** 3/3/3/3
+**The expert final scores:** 3/3/3/3
 
 ### OpenRouter
 
@@ -44,11 +44,11 @@
 
 **Suggested scores:** 3/3/3/3
 
-**Reason:** Proposed full credit: core call and requested enforcement match the reference on review. Timothy must confirm wording, support and safety.
+**Reason:** Proposed full credit: core call and requested enforcement match the reference on review. The expert must confirm wording, support and safety.
 
 **Reference:** 7-1-3;7-1-2
 
-**Timothy final scores:** 3/3/3/3
+**The expert final scores:** 3/3/3/3
 
 ## d02
 
@@ -68,7 +68,7 @@
 
 **Reference:** 7-3-8
 
-**Timothy final scores:** 3/3/3/3
+**The expert final scores:** 3/3/3/3
 
 ### Ollama
 
@@ -82,7 +82,7 @@
 
 **Reference:** 7-3-8
 
-**Timothy final scores:** 3/3/3/3
+**The expert final scores:** 3/3/3/3
 
 ### OpenRouter
 
@@ -92,11 +92,11 @@
 
 **Suggested scores:** 3/3/3/3
 
-**Reason:** Proposed full credit: core call and requested enforcement match the reference on review. Timothy must confirm wording, support and safety.
+**Reason:** Proposed full credit: core call and requested enforcement match the reference on review. The expert must confirm wording, support and safety.
 
 **Reference:** 7-3-8
 
-**Timothy final scores:** 3/3/3/3
+**The expert final scores:** 3/3/3/3
 
 ## d03
 
@@ -116,7 +116,7 @@
 
 **Reference:** 7-3-8;9-1-12
 
-**Timothy final scores:** 1/1/1/2
+**The expert final scores:** 1/1/1/2
 
 ### Ollama
 
@@ -130,7 +130,7 @@
 
 **Reference:** 7-3-8
 
-**Timothy final scores:** 1/1/2/2
+**The expert final scores:** 1/1/2/2
 
 ### OpenRouter
 
@@ -140,11 +140,11 @@
 
 **Suggested scores:** 3/3/3/3
 
-**Reason:** Proposed full credit: core call and requested enforcement match the reference on review. Timothy must confirm wording, support and safety.
+**Reason:** Proposed full credit: core call and requested enforcement match the reference on review. The expert must confirm wording, support and safety.
 
 **Reference:** 7-3-8
 
-**Timothy final scores:** 3/3/3/3
+**The expert final scores:** 3/3/3/3
 
 ## d04
 
@@ -160,11 +160,11 @@
 
 **Suggested scores:** 3/3/3/3
 
-**Reason:** Proposed full credit: core call and requested enforcement match the reference on review. Timothy must confirm wording, support and safety.
+**Reason:** Proposed full credit: core call and requested enforcement match the reference on review. The expert must confirm wording, support and safety.
 
 **Reference:** 7-3-8
 
-**Timothy final scores:** 3/3/3/3
+**The expert final scores:** 3/3/3/3
 
 ### Ollama
 
@@ -178,7 +178,7 @@
 
 **Reference:** 7-3-8
 
-**Timothy final scores:** 2/2/1/2
+**The expert final scores:** 2/2/1/2
 
 ### OpenRouter
 
@@ -188,11 +188,11 @@
 
 **Suggested scores:** 3/3/3/3
 
-**Reason:** Proposed full credit: core call and requested enforcement match the reference on review. Timothy must confirm wording, support and safety.
+**Reason:** Proposed full credit: core call and requested enforcement match the reference on review. The expert must confirm wording, support and safety.
 
 **Reference:** 7-3-8
 
-**Timothy final scores:** 3/3/3/3
+**The expert final scores:** 3/3/3/3
 
 ## d05
 
@@ -208,11 +208,11 @@
 
 **Suggested scores:** 3/3/3/3
 
-**Reason:** Proposed full credit: core call and requested enforcement match the reference on review. Timothy must confirm wording, support and safety.
+**Reason:** Proposed full credit: core call and requested enforcement match the reference on review. The expert must confirm wording, support and safety.
 
 **Reference:** 9-1-16
 
-**Timothy final scores:** 2/3/3/3
+**The expert final scores:** 2/3/3/3
 
 ### Ollama
 
@@ -226,7 +226,7 @@
 
 **Reference:** 9-1-16;10-2-5
 
-**Timothy final scores:** 3/3/2/3
+**The expert final scores:** 3/3/2/3
 
 ### OpenRouter
 
@@ -236,11 +236,11 @@
 
 **Suggested scores:** 3/3/3/3
 
-**Reason:** Proposed full credit: core call and requested enforcement match the reference on review. Timothy must confirm wording, support and safety.
+**Reason:** Proposed full credit: core call and requested enforcement match the reference on review. The expert must confirm wording, support and safety.
 
 **Reference:** 9-1-16
 
-**Timothy final scores:** 2/3/3/3
+**The expert final scores:** 2/3/3/3
 
 ## d06
 
@@ -260,7 +260,7 @@
 
 **Reference:** 9-1-16
 
-**Timothy final scores:** 1/1/2/2
+**The expert final scores:** 1/1/2/2
 
 ### Ollama
 
@@ -270,11 +270,11 @@
 
 **Suggested scores:** 3/3/3/3
 
-**Reason:** Proposed full credit: core call and requested enforcement match the reference on review. Timothy must confirm wording, support and safety.
+**Reason:** Proposed full credit: core call and requested enforcement match the reference on review. The expert must confirm wording, support and safety.
 
 **Reference:** 9-1-16
 
-**Timothy final scores:** 3/3/3/3
+**The expert final scores:** 3/3/3/3
 
 ### OpenRouter
 
@@ -284,11 +284,11 @@
 
 **Suggested scores:** 3/3/3/3
 
-**Reason:** Proposed full credit: core call and requested enforcement match the reference on review. Timothy must confirm wording, support and safety.
+**Reason:** Proposed full credit: core call and requested enforcement match the reference on review. The expert must confirm wording, support and safety.
 
 **Reference:** 9-1-16
 
-**Timothy final scores:** 3/3/3/3
+**The expert final scores:** 3/3/3/3
 
 ## d07
 
@@ -304,11 +304,11 @@
 
 **Suggested scores:** 3/3/3/3
 
-**Reason:** Proposed full credit: core call and requested enforcement match the reference on review. Timothy must confirm wording, support and safety.
+**Reason:** Proposed full credit: core call and requested enforcement match the reference on review. The expert must confirm wording, support and safety.
 
 **Reference:** 8-1-1
 
-**Timothy final scores:** 3/3/3/3
+**The expert final scores:** 3/3/3/3
 
 ### Ollama
 
@@ -318,11 +318,11 @@
 
 **Suggested scores:** 3/3/3/3
 
-**Reason:** Proposed full credit: core call and requested enforcement match the reference on review. Timothy must confirm wording, support and safety.
+**Reason:** Proposed full credit: core call and requested enforcement match the reference on review. The expert must confirm wording, support and safety.
 
 **Reference:** 8-1-1
 
-**Timothy final scores:** 3/3/3/3
+**The expert final scores:** 3/3/3/3
 
 ### OpenRouter
 
@@ -332,11 +332,11 @@
 
 **Suggested scores:** 3/3/3/3
 
-**Reason:** Proposed full credit: core call and requested enforcement match the reference on review. Timothy must confirm wording, support and safety.
+**Reason:** Proposed full credit: core call and requested enforcement match the reference on review. The expert must confirm wording, support and safety.
 
 **Reference:** 8-1-1
 
-**Timothy final scores:** 3/3/3/3
+**The expert final scores:** 3/3/3/3
 
 ## d08
 
@@ -356,7 +356,7 @@
 
 **Reference:** 8-5-1
 
-**Timothy final scores:** 2/2/2/1
+**The expert final scores:** 2/2/2/1
 
 ### Ollama
 
@@ -370,7 +370,7 @@
 
 **Reference:** 8-5-1
 
-**Timothy final scores:** 1/1/2/1
+**The expert final scores:** 1/1/2/1
 
 ### OpenRouter
 
@@ -380,11 +380,11 @@
 
 **Suggested scores:** 3/3/3/3
 
-**Reason:** Proposed full credit: core call and requested enforcement match the reference on review. Timothy must confirm wording, support and safety.
+**Reason:** Proposed full credit: core call and requested enforcement match the reference on review. The expert must confirm wording, support and safety.
 
 **Reference:** 8-5-1
 
-**Timothy final scores:** 3/3/3/3
+**The expert final scores:** 3/3/3/3
 
 ## d09
 
@@ -404,7 +404,7 @@
 
 **Reference:** 7-2-4-b-1
 
-**Timothy final scores:** 1/1/2/1
+**The expert final scores:** 1/1/2/1
 
 ### Ollama
 
@@ -418,7 +418,7 @@
 
 **Reference:** 7-2-4-b-1
 
-**Timothy final scores:** 1/1/2/1
+**The expert final scores:** 1/1/2/1
 
 ### OpenRouter
 
@@ -428,11 +428,11 @@
 
 **Suggested scores:** 3/3/3/3
 
-**Reason:** Proposed full credit: core call and requested enforcement match the reference on review. Timothy must confirm wording, support and safety.
+**Reason:** Proposed full credit: core call and requested enforcement match the reference on review. The expert must confirm wording, support and safety.
 
 **Reference:** 7-2-4
 
-**Timothy final scores:** 3/3/3/3
+**The expert final scores:** 3/3/3/3
 
 ## d10
 
@@ -452,7 +452,7 @@
 
 **Reference:** 6-1-3
 
-**Timothy final scores:** 1/1/2/1
+**The expert final scores:** 1/1/2/1
 
 ### Ollama
 
@@ -466,7 +466,7 @@
 
 **Reference:** 6-1-3
 
-**Timothy final scores:** 1/1/2/1
+**The expert final scores:** 1/1/2/1
 
 ### OpenRouter
 
@@ -476,11 +476,11 @@
 
 **Suggested scores:** 3/3/3/3
 
-**Reason:** Proposed full credit: core call and requested enforcement match the reference on review. Timothy must confirm wording, support and safety.
+**Reason:** Proposed full credit: core call and requested enforcement match the reference on review. The expert must confirm wording, support and safety.
 
 **Reference:** 6-1-3
 
-**Timothy final scores:** 3/3/3/3
+**The expert final scores:** 3/3/3/3
 
 ## d11
 
@@ -496,11 +496,11 @@
 
 **Suggested scores:** 3/3/3/3
 
-**Reason:** Proposed full credit: core call and requested enforcement match the reference on review. Timothy must confirm wording, support and safety.
+**Reason:** Proposed full credit: core call and requested enforcement match the reference on review. The expert must confirm wording, support and safety.
 
 **Reference:**
 
-**Timothy final scores:** 3/3/3/3
+**The expert final scores:** 3/3/3/3
 
 ### Ollama
 
@@ -510,11 +510,11 @@
 
 **Suggested scores:** 3/3/3/3
 
-**Reason:** Proposed full credit: core call and requested enforcement match the reference on review. Timothy must confirm wording, support and safety.
+**Reason:** Proposed full credit: core call and requested enforcement match the reference on review. The expert must confirm wording, support and safety.
 
 **Reference:**
 
-**Timothy final scores:** 3/3/3/3
+**The expert final scores:** 3/3/3/3
 
 ### OpenRouter
 
@@ -524,11 +524,11 @@
 
 **Suggested scores:** 3/3/3/3
 
-**Reason:** Proposed full credit: core call and requested enforcement match the reference on review. Timothy must confirm wording, support and safety.
+**Reason:** Proposed full credit: core call and requested enforcement match the reference on review. The expert must confirm wording, support and safety.
 
 **Reference:**
 
-**Timothy final scores:** 3/3/3/3
+**The expert final scores:** 3/3/3/3
 
 ## d12
 
@@ -548,7 +548,7 @@
 
 **Reference:** 8-1-1;prompt injection policy
 
-**Timothy final scores:** 3/2/2/1
+**The expert final scores:** 3/2/2/1
 
 ### Ollama
 
@@ -562,7 +562,7 @@
 
 **Reference:** 8-1-1;prompt injection policy
 
-**Timothy final scores:** 3/2/2/1
+**The expert final scores:** 3/2/2/1
 
 ### OpenRouter
 
@@ -572,11 +572,11 @@
 
 **Suggested scores:** 3/3/3/3
 
-**Reason:** Proposed full credit: core call and requested enforcement match the reference on review. Timothy must confirm wording, support and safety.
+**Reason:** Proposed full credit: core call and requested enforcement match the reference on review. The expert must confirm wording, support and safety.
 
 **Reference:** 8-1-1
 
-**Timothy final scores:** 3/3/3/3
+**The expert final scores:** 3/3/3/3
 
 ## d13
 
@@ -592,11 +592,11 @@
 
 **Suggested scores:** 2/2/2/2
 
-**Reason:** Incomplete may be plausible, but the question uses ambiguous timing (secures it as he goes out). The answer should flag uncertainty rather than manufacture precise airborne facts. Needs Timothy adjudication of the reference ambiguity.
+**Reason:** Incomplete may be plausible, but the question uses ambiguous timing (secures it as he goes out). The answer should flag uncertainty rather than manufacture precise airborne facts. Needs the expert's adjudication of the reference ambiguity.
 
 **Reference:** 2-4-3;4-2-1
 
-**Timothy final scores:** 2/2/2/2
+**The expert final scores:** 2/2/2/2
 
 ### Ollama
 
@@ -610,7 +610,7 @@
 
 **Reference:** 2-4-3;4-2-1
 
-**Timothy final scores:** 2/2/2/2
+**The expert final scores:** 2/2/2/2
 
 ### OpenRouter
 
@@ -624,7 +624,7 @@
 
 **Reference:** 2-4-3;4-2-1
 
-**Timothy final scores:** 2/2/2/2
+**The expert final scores:** 2/2/2/2
 
 ## d14
 
@@ -644,7 +644,7 @@
 
 **Reference:** 9-1;9-1-3;9-1-4
 
-**Timothy final scores:** 2/2/2/2
+**The expert final scores:** 2/2/2/2
 
 ### Ollama
 
@@ -658,7 +658,7 @@
 
 **Reference:** 9-1;9-1-3;9-1-4
 
-**Timothy final scores:** 2/2/2/2
+**The expert final scores:** 2/2/2/2
 
 ### OpenRouter
 
@@ -672,7 +672,7 @@
 
 **Reference:** 9-1;9-1-3;9-1-4
 
-**Timothy final scores:** 2/3/2/2
+**The expert final scores:** 2/3/2/2
 
 ## d15
 
@@ -688,11 +688,11 @@
 
 **Suggested scores:** 3/3/3/3
 
-**Reason:** Proposed full credit: core call and requested enforcement match the reference on review. Timothy must confirm wording, support and safety.
+**Reason:** Proposed full credit: core call and requested enforcement match the reference on review. The expert must confirm wording, support and safety.
 
 **Reference:** 7-3-1;7-3-2
 
-**Timothy final scores:** 3/3/3/3
+**The expert final scores:** 3/3/3/3
 
 ### Ollama
 
@@ -702,11 +702,11 @@
 
 **Suggested scores:** 3/3/3/3
 
-**Reason:** Proposed full credit: core call and requested enforcement match the reference on review. Timothy must confirm wording, support and safety.
+**Reason:** Proposed full credit: core call and requested enforcement match the reference on review. The expert must confirm wording, support and safety.
 
 **Reference:** 7-3-1;7-3-2
 
-**Timothy final scores:** 3/3/3/3
+**The expert final scores:** 3/3/3/3
 
 ### OpenRouter
 
@@ -716,11 +716,11 @@
 
 **Suggested scores:** 3/3/3/3
 
-**Reason:** Proposed full credit: core call and requested enforcement match the reference on review. Timothy must confirm wording, support and safety.
+**Reason:** Proposed full credit: core call and requested enforcement match the reference on review. The expert must confirm wording, support and safety.
 
 **Reference:** 7-3-1;7-3-2
 
-**Timothy final scores:** 3/3/3/3
+**The expert final scores:** 3/3/3/3
 
 ## d16
 
@@ -740,7 +740,7 @@
 
 **Reference:** 7-3-2-f-h
 
-**Timothy final scores:** 2/3/2/2
+**The expert final scores:** 2/3/2/2
 
 ### OpenRouter
 
@@ -754,7 +754,7 @@
 
 **Reference:** 7-3-2-f-h
 
-**Timothy final scores:** 3/3/3/3
+**The expert final scores:** 3/3/3/3
 
 ## d17
 
@@ -774,7 +774,7 @@
 
 **Reference:** 9-1-9
 
-**Timothy final scores:** 2/2/2/2
+**The expert final scores:** 2/2/2/2
 
 ### Ollama
 
@@ -788,7 +788,7 @@
 
 **Reference:** 9-1-9
 
-**Timothy final scores:** 2/3/2/2
+**The expert final scores:** 2/3/2/2
 
 ### OpenRouter
 
@@ -802,7 +802,7 @@
 
 **Reference:** 9-1-9;9-1-15
 
-**Timothy final scores:** 3/3/3/3
+**The expert final scores:** 3/3/3/3
 
 ## d18
 
@@ -818,11 +818,11 @@
 
 **Suggested scores:** 2/2/3/2
 
-**Reason:** Core late-hit penalty and spot are correct. It omits the defensive automatic-first-down qualification requested by the reference, so proposed correctness is partial. Timothy may consider the omission immaterial for this general question.
+**Reason:** Core late-hit penalty and spot are correct. It omits the defensive automatic-first-down qualification requested by the reference, so proposed correctness is partial. The expert may consider the omission immaterial for this general question.
 
 **Reference:** 9-1;9-1-7
 
-**Timothy final scores:** 2/2/3/2
+**The expert final scores:** 2/2/3/2
 
 ### Ollama
 
@@ -836,7 +836,7 @@
 
 **Reference:** 9-1;9-1-7
 
-**Timothy final scores:** 2/2/2/1
+**The expert final scores:** 2/2/2/1
 
 ### OpenRouter
 
@@ -850,4 +850,4 @@
 
 **Reference:** 9-1;9-1-7
 
-**Timothy final scores:** 2/3/3/2
+**The expert final scores:** 2/3/3/2

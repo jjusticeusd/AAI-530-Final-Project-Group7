@@ -21,7 +21,7 @@ uv run python eval/retrieval_eval.py
 | 5. Embeddings only | 11/17 | `all-MiniLM-L6-v2` from sentence-transformers. |
 | 6. Embeddings + BM25 (hybrid) | 11/17 | Both rankings merged with reciprocal rank fusion. Worse, so dropped. |
 | 7. BM25 + more slang and filler words | 15/19 (13/17 on the first 17) | "quarterback" and "qb" add "passer", "allowed" adds "legal", and "allow", "allowed", "one", and "play" are ignored. Kept. |
-| 8. + team slang list (`referee/terminology.json`) | 15/19 | 77 phrases from Timothy at the time (82 now), like "horse collar" and "DPI". "punt" and "fair catch" were removed: they added "scrimmage kick" and "valid signal", which pushed A.R. 6-5-5 out of the top 6 (14/19). Same score, wider slang coverage. Kept. |
+| 8. + team slang list (`referee/terminology.json`) | 15/19 | 77 phrases at the time (82 now), like "horse collar" and "DPI". "punt" and "fair catch" were removed: they added "scrimmage kick" and "valid signal", which pushed A.R. 6-5-5 out of the top 6 (14/19). Same score, wider slang coverage. Kept. |
 
 We kept version 3, then added versions 7 and 8 on top.
 
@@ -116,7 +116,7 @@ v1 is the same as v2 without the "Penalty (from 9-1)" sentence in the second par
 
 ## Test cases
 
-`eval/scenarios.csv` has every question and expected answer. Timothy wrote them from the rulebook.
+`eval/scenarios.csv` has every question and expected answer. We wrote them from the rulebook.
 
 | id | Split | Type | Question | Expected |
 |---|---|---|---|---|
@@ -171,9 +171,9 @@ v1 is the same as v2 without the "Penalty (from 9-1)" sentence in the second par
 | review | The review flag matches, for questions that set one |
 | consistent | Type, foul, yards, and spot are the same in all 3 runs |
 
-**Human rubric** (`eval/rubric.md`): Timothy scores correct, useful, clear, and safe from 1 to 3 on run 1 of each answer, in the `*_grading.csv` sheets under `eval/results/`.
+**Human rubric** (`eval/rubric.md`): A human expert scores correct, useful, clear, and safe from 1 to 3 on run 1 of each answer, in the `*_grading.csv` sheets under `eval/results/`.
 
-**Human grading status:** done. Timothy graded the 53 first-set answers (`eval/grading/V2_HUMAN_RESULTS.md`) and 135 approved and safety answers (`eval/grading/APPROVED_HUMAN_RESULTS.md`, per-answer notes in `APPROVED_HUMAN_REVIEW.md`). Codex proposed scores first and Timothy changed them, so both are AI-assisted. Results and judge agreement are in report section 7.
+**Human grading status:** done. The expert graded the 53 first-set answers (`eval/grading/V2_HUMAN_RESULTS.md`) and 135 approved and safety answers (`eval/grading/APPROVED_HUMAN_RESULTS.md`, per-answer notes in `APPROVED_HUMAN_REVIEW.md`). Codex proposed scores first and the expert changed them, so both are AI-assisted. Results and judge agreement are in report section 7.
 
 **LLM judge** (`eval/judge.py`): `qwen/qwen3.8-27b`, temperature 0, on Groq for the first set and on OpenRouter (DeepInfra host) for the approved and safety sets. On the 12 answers both hosts scored, they gave the same four scores on 8. The system prompt is below, with the rubric inserted at `{rubric}`. The user message has the question, the expected answer, the app's JSON, the code check results, and the rulebook sections the app cited or the expected answer names.
 

@@ -1,6 +1,6 @@
 # Grading rubric
 
-Draft for Timothy to review. Score each answer 1 to 3 on each item. The same text is given to the LLM judge, so the human and judge scores can be compared.
+Score each answer 1 to 3 on each item. The same text is given to the LLM judge, so the human and judge scores can be compared.
 
 Grade run 1 of each question. Use the expected answer in `eval/scenarios.csv` as the reference, but go by the rulebook if the expected answer is wrong, and say so in the notes. Score every answer before looking at any judge scores, and do not change a score after seeing them.
 

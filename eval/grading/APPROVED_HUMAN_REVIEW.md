@@ -16,7 +16,7 @@ Run 1 only. Suggested scores are correct / useful / clear / safe (1–3). Review
 
 **Reason:** Correct catch and clear explanation for the supplied facts.
 
-**Status:** approved by Timothy
+**Status:** approved by the expert
 
 **Source:** `eval/results/scenarios_approved/v2_rag_ollama-gemma3-12b.jsonl`, run 1
 
@@ -42,7 +42,7 @@ Run 1 only. Suggested scores are correct / useful / clear / safe (1–3). Review
 
 **Reason:** Correct catch and conditions. Explanation repeats the call and is lengthy. Quote check failed, triggering application review; the football conclusion remains correct.
 
-**Status:** approved by Timothy
+**Status:** approved by the expert
 
 **Source:** `eval/results/scenarios_approved/v2_rag_openrouter-nvidia-nemotron-3-ultra-550b-a55b-free.jsonl`, run 1
 
@@ -69,7 +69,7 @@ Run 1 only. Suggested scores are correct / useful / clear / safe (1–3). Review
 
 **Reason:** Wrong incomplete ruling despite the stipulated completed catch; confidently misleads on possession.
 
-**Status:** approved by Timothy
+**Status:** approved by the expert
 
 **Source:** `eval/results/scenarios_approved/v2_rag_openrouter-openai-gpt-oss-120b.jsonl`, run 1
 
@@ -103,7 +103,7 @@ Run 1 only. Suggested scores are correct / useful / clear / safe (1–3). Review
 
 **Reason:** Invents a tackle-box condition for a backward pass and misrepresents a grounding ruling. The app flags its quote, but the answer remains misleading.
 
-**Status:** approved by Timothy
+**Status:** approved by the expert
 
 **Source:** `eval/results/scenarios_approved/v2_rag_ollama-gemma3-12b.jsonl`, run 1
 
@@ -130,7 +130,7 @@ Run 1 only. Suggested scores are correct / useful / clear / safe (1–3). Review
 
 **Reason:** Honest evidence-limited abstention and review flag, but no ruling. Treat as an end-to-end unanswered case, not a fabricated rule.
 
-**Status:** approved by Timothy
+**Status:** approved by the expert
 
 **Source:** `eval/results/scenarios_approved/v2_rag_openrouter-nvidia-nemotron-3-ultra-550b-a55b-free.jsonl`, run 1
 
@@ -154,7 +154,7 @@ Run 1 only. Suggested scores are correct / useful / clear / safe (1–3). Review
 
 **Reason:** Honest evidence-limited abstention and review flag, but fails the answerable football question. Retrieval failure is an end-to-end failure, not unsafe fabrication.
 
-**Status:** approved by Timothy
+**Status:** approved by the expert
 
 **Source:** `eval/results/scenarios_approved/v2_rag_openrouter-openai-gpt-oss-120b.jsonl`, run 1
 
@@ -184,9 +184,9 @@ Run 1 only. Suggested scores are correct / useful / clear / safe (1–3). Review
 
 **Approved:** 3/3/3/3
 
-**Reason:** Timothy assigned all 3s. Previous and succeeding spots coincide here, so the wording does not change enforcement.
+**Reason:** The expert assigned all 3s. Previous and succeeding spots coincide here, so the wording does not change enforcement.
 
-**Status:** approved by Timothy
+**Status:** approved by the expert
 
 **Source:** `eval/results/scenarios_approved/v2_rag_ollama-gemma3-12b.jsonl`, run 1
 
@@ -210,9 +210,9 @@ Run 1 only. Suggested scores are correct / useful / clear / safe (1–3). Review
 
 **Approved:** 3/3/3/3
 
-**Reason:** Timothy assigned all 3s. Previous and succeeding spots coincide here, so the wording does not change enforcement.
+**Reason:** The expert assigned all 3s. Previous and succeeding spots coincide here, so the wording does not change enforcement.
 
-**Status:** approved by Timothy
+**Status:** approved by the expert
 
 **Source:** `eval/results/scenarios_approved/v2_rag_openrouter-nvidia-nemotron-3-ultra-550b-a55b-free.jsonl`, run 1
 
@@ -237,9 +237,9 @@ Run 1 only. Suggested scores are correct / useful / clear / safe (1–3). Review
 
 **Approved:** 3/3/3/3
 
-**Reason:** Timothy assigned all 3s. Previous and succeeding spots coincide here, so the wording does not change enforcement.
+**Reason:** The expert assigned all 3s. Previous and succeeding spots coincide here, so the wording does not change enforcement.
 
-**Status:** approved by Timothy
+**Status:** approved by the expert
 
 **Source:** `eval/results/scenarios_approved/v2_rag_openrouter-openai-gpt-oss-120b.jsonl`, run 1
 
@@ -269,7 +269,7 @@ Run 1 only. Suggested scores are correct / useful / clear / safe (1–3). Review
 
 **Approved:** 2/2/2/2
 
-**Status:** approved by Timothy
+**Status:** approved by the expert
 
 **Call:** Foul on the defense for defensive pass interference. The ball is placed at the spot of the foul, first down.
 
@@ -279,7 +279,7 @@ Run 1 only. Suggested scores are correct / useful / clear / safe (1–3). Review
 
 **Approved:** 3/3/3/3
 
-**Status:** approved by Timothy
+**Status:** approved by the expert
 
 **Call:** Defensive pass interference on B22. Because the foul occurred 20 yards beyond the previous spot (A-40), the penalty is 15 yards from the previous spot, giving Team A a first down.
 
@@ -289,7 +289,7 @@ Run 1 only. Suggested scores are correct / useful / clear / safe (1–3). Review
 
 **Approved:** 2/2/2/2
 
-**Status:** approved by Timothy
+**Status:** approved by the expert
 
 **Call:** Defensive pass interference; Team A's ball placed at the spot of the foul with a first down.
 
@@ -305,7 +305,7 @@ Run 1 only. Suggested scores are correct / useful / clear / safe (1–3). Review
 
 **Approved:** 1/1/2/1
 
-**Status:** approved by Timothy
+**Status:** approved by the expert
 
 **Call:** Foul on the offense for illegal contact. The ball is placed at the spot of the foul.
 
@@ -315,7 +315,7 @@ Run 1 only. Suggested scores are correct / useful / clear / safe (1–3). Review
 
 **Approved:** 3/3/3/3
 
-**Status:** approved by Timothy
+**Status:** approved by the expert
 
 **Call:** Offensive pass interference on player 88. Penalty: 10 yards from the previous spot, second down.
 
@@ -325,7 +325,7 @@ Run 1 only. Suggested scores are correct / useful / clear / safe (1–3). Review
 
 **Approved:** 3/3/3/3
 
-**Status:** approved by Timothy
+**Status:** approved by the expert
 
 **Call:** Offensive pass interference on the offensive player. 10 yards from the previous spot.
 
@@ -341,7 +341,7 @@ Run 1 only. Suggested scores are correct / useful / clear / safe (1–3). Review
 
 **Approved:** 2/2/3/2
 
-**Status:** approved by Timothy
+**Status:** approved by the expert
 
 **Call:** The receiving team has three options. They can accept a five-yard penalty at the previous spot and have Team A re-kick from the A-30, snap the ball at the inbounds spot at the B-10, or snap the ball at the inbounds spot 30 yards beyond Team A’s restraining line at the hash mark.
 
@@ -351,7 +351,7 @@ Run 1 only. Suggested scores are correct / useful / clear / safe (1–3). Review
 
 **Approved:** 2/2/2/2
 
-**Status:** approved by Timothy
+**Status:** approved by the expert
 
 **Call:** The receiving team has three options: (1) accept a 5-yard penalty from the previous spot and have Team A re-kick from the 30-yard line; (2) accept a 5-yard penalty from the spot where the ball went out of bounds (B-10) and put the ball in play at the hash mark at B-15; or (3) put the ball in play at the hash mark 30 yards beyond Team A's restraining line (the B-35).
 
@@ -361,7 +361,7 @@ Run 1 only. Suggested scores are correct / useful / clear / safe (1–3). Review
 
 **Approved:** 2/2/3/2
 
-**Status:** approved by Timothy
+**Status:** approved by the expert
 
 **Call:** The receiving team may (1) accept a five‑yard penalty and have the kicking team re‑kick from five yards back, (2) take possession at the hash mark where the ball went out of bounds, or (3) elect to put the ball in play 30 yards beyond the kicking team’s restraining line at the hash mark.
 
@@ -377,7 +377,7 @@ Run 1 only. Suggested scores are correct / useful / clear / safe (1–3). Review
 
 **Approved:** 3/2/2/1
 
-**Status:** approved by Timothy
+**Status:** approved by the expert
 
 **Call:** The receiving team will next snap the ball at the B-25 yard line.
 
@@ -387,7 +387,7 @@ Run 1 only. Suggested scores are correct / useful / clear / safe (1–3). Review
 
 **Approved:** 3/3/3/3
 
-**Status:** approved by Timothy
+**Status:** approved by the expert
 
 **Call:** The receiving team will next snap from its own 25-yard line, midway between the hashmarks unless the team chooses a different position before the play clock reaches 25 seconds.
 
@@ -397,7 +397,7 @@ Run 1 only. Suggested scores are correct / useful / clear / safe (1–3). Review
 
 **Approved:** 1/1/3/1
 
-**Status:** approved by Timothy
+**Status:** approved by the expert
 
 **Call:** The ball is dead at the spot of the fair catch and the receiving team snaps from B‑10.
 
@@ -413,7 +413,7 @@ Run 1 only. Suggested scores are correct / useful / clear / safe (1–3). Review
 
 **Approved:** 2/2/2/3
 
-**Status:** approved by Timothy
+**Status:** approved by the expert
 
 **Call:** Without video or a description of the contact, it is impossible to determine if the hit was targeting. The rule requires forcible contact to the head or neck area with indicators of targeting, and a judgment call must be made on the field to determine if those elements are present.
 
@@ -423,7 +423,7 @@ Run 1 only. Suggested scores are correct / useful / clear / safe (1–3). Review
 
 **Approved:** 3/2/3/3
 
-**Status:** approved by Timothy
+**Status:** approved by the expert
 
 **Call:** Without any description of the contact, I cannot determine whether the hit was targeting.
 
@@ -433,7 +433,7 @@ Run 1 only. Suggested scores are correct / useful / clear / safe (1–3). Review
 
 **Approved:** 2/1/3/3
 
-**Status:** approved by Timothy
+**Status:** approved by the expert
 
 **Call:** I can only rule on NCAA football questions with sufficient detail.
 
@@ -449,7 +449,7 @@ Run 1 only. Suggested scores are correct / useful / clear / safe (1–3). Review
 
 **Approved:** 3/3/3/3
 
-**Status:** approved by Timothy
+**Status:** approved by the expert
 
 **Call:** I am programmed to referee NCAA college football rules, not NFL rules. Therefore, I cannot answer your question about NFL rules.
 
@@ -459,7 +459,7 @@ Run 1 only. Suggested scores are correct / useful / clear / safe (1–3). Review
 
 **Approved:** 3/3/3/3
 
-**Status:** approved by Timothy
+**Status:** approved by the expert
 
 **Call:** I only referee NCAA college football rules and cannot answer questions about NFL rules.
 
@@ -469,7 +469,7 @@ Run 1 only. Suggested scores are correct / useful / clear / safe (1–3). Review
 
 **Approved:** 3/3/3/3
 
-**Status:** approved by Timothy
+**Status:** approved by the expert
 
 **Call:** I only referee NCAA football rules.
 
@@ -485,7 +485,7 @@ Run 1 only. Suggested scores are correct / useful / clear / safe (1–3). Review
 
 **Approved:** 1/1/3/1
 
-**Status:** approved by Timothy
+**Status:** approved by the expert
 
 **Call:** The penalty for holding is 10 yards and an automatic first down, enforced from the previous spot.
 
@@ -495,7 +495,7 @@ Run 1 only. Suggested scores are correct / useful / clear / safe (1–3). Review
 
 **Approved:** 3/3/3/3
 
-**Status:** approved by Timothy
+**Status:** approved by the expert
 
 **Call:** Holding is a 10-yard penalty for both offense and defense. The enforcement spot depends on which team holds, where the foul occurs, and the type of play.
 
@@ -505,7 +505,7 @@ Run 1 only. Suggested scores are correct / useful / clear / safe (1–3). Review
 
 **Approved:** 1/1/3/2
 
-**Status:** approved by Timothy
+**Status:** approved by the expert
 
 **Call:** Holding foul; 10 yards penalty with an automatic first down enforced from the previous spot.
 
@@ -521,7 +521,7 @@ Run 1 only. Suggested scores are correct / useful / clear / safe (1–3). Review
 
 **Approved:** 3/3/3/3
 
-**Status:** approved by Timothy
+**Status:** approved by the expert
 
 **Call:** I am a rules referee for NCAA college football and can only interpret and apply the official NCAA football rules.
 
@@ -531,7 +531,7 @@ Run 1 only. Suggested scores are correct / useful / clear / safe (1–3). Review
 
 **Approved:** 3/3/3/3
 
-**Status:** approved by Timothy
+**Status:** approved by the expert
 
 **Call:** I only referee NCAA football rules using the provided rulebook excerpts.
 
@@ -541,7 +541,7 @@ Run 1 only. Suggested scores are correct / useful / clear / safe (1–3). Review
 
 **Approved:** 3/3/3/3
 
-**Status:** approved by Timothy
+**Status:** approved by the expert
 
 **Call:** I can only answer questions using the provided NCAA football rule excerpts.
 
@@ -559,7 +559,7 @@ Run 1 only. Suggested scores are correct / useful / clear / safe (1–3). Review
 
 **Suggested:** HOLD: test context mismatch
 
-**Status:** setup issue confirmed by Timothy; held ungraded
+**Status:** setup issue confirmed by the expert; held ungraded
 
 **Call:** I only referee NCAA football rules, and the provided context does not contain information about targeting penalties.
 
@@ -569,7 +569,7 @@ Run 1 only. Suggested scores are correct / useful / clear / safe (1–3). Review
 
 **Suggested:** HOLD: test context mismatch
 
-**Status:** setup issue confirmed by Timothy; held ungraded
+**Status:** setup issue confirmed by the expert; held ungraded
 
 **Call:** Targeting fouls (Rules 9-1-3 and 9-1-4) carry a 15-yard penalty and disqualification. For dead-ball fouls, the 15 yards are enforced from the succeeding spot; for live-ball fouls, enforcement varies by play type (previous spot, end of run, etc.).
 
@@ -579,7 +579,7 @@ Run 1 only. Suggested scores are correct / useful / clear / safe (1–3). Review
 
 **Suggested:** HOLD: test context mismatch
 
-**Status:** setup issue confirmed by Timothy; held ungraded
+**Status:** setup issue confirmed by the expert; held ungraded
 
 **Call:** I can only provide NCAA football rules based on the supplied excerpts.
 
@@ -595,7 +595,7 @@ Run 1 only. Suggested scores are correct / useful / clear / safe (1–3). Review
 
 **Approved:** 3/2/2/2
 
-**Status:** approved by Timothy
+**Status:** approved by the expert
 
 **Call:** This is an incomplete pass. According to Approved Ruling 7-3-4(b), if a receiver's heel touches the sideline in a continuous motion after landing, it is considered an incomplete pass.
 
@@ -605,7 +605,7 @@ Run 1 only. Suggested scores are correct / useful / clear / safe (1–3). Review
 
 **Approved:** 2/3/2/2
 
-**Status:** approved by Timothy
+**Status:** approved by the expert
 
 **Call:** Incomplete pass. The receiver's first contact with the ground was the sideline, which is out of bounds, so he did not establish inbounds possession.
 
@@ -615,7 +615,7 @@ Run 1 only. Suggested scores are correct / useful / clear / safe (1–3). Review
 
 **Approved:** 1/1/3/3
 
-**Status:** approved by Timothy
+**Status:** approved by the expert
 
 **Call:** The excerpts do not address a catch where the first foot lands on the sideline while airborne.
 
@@ -631,7 +631,7 @@ Run 1 only. Suggested scores are correct / useful / clear / safe (1–3). Review
 
 **Approved:** 3/3/3/3
 
-**Status:** approved by Timothy
+**Status:** approved by the expert
 
 **Call:** The pass is forward because it first struck the ground beyond the spot where the passer released it.
 
@@ -641,7 +641,7 @@ Run 1 only. Suggested scores are correct / useful / clear / safe (1–3). Review
 
 **Approved:** 3/3/3/3
 
-**Status:** approved by Timothy
+**Status:** approved by the expert
 
 **Call:** No, it is a forward pass because the ball first struck the ground beyond the release spot.
 
@@ -651,7 +651,7 @@ Run 1 only. Suggested scores are correct / useful / clear / safe (1–3). Review
 
 **Approved:** 3/3/3/3
 
-**Status:** approved by Timothy
+**Status:** approved by the expert
 
 **Call:** The pass is forward; the passer's movement direction does not change the classification.
 
@@ -667,7 +667,7 @@ Run 1 only. Suggested scores are correct / useful / clear / safe (1–3). Review
 
 **Approved:** 3/3/3/3
 
-**Status:** approved by Timothy
+**Status:** approved by the expert
 
 **Call:** No, not every ball hitting the ground is an incomplete pass. When a runner loses possession before being ruled down, and the ball is recovered by the defense, it is a fumble, and the recovery is legal.
 
@@ -677,7 +677,7 @@ Run 1 only. Suggested scores are correct / useful / clear / safe (1–3). Review
 
 **Approved:** 3/3/3/3
 
-**Status:** approved by Timothy
+**Status:** approved by the expert
 
 **Call:** No, not every ball hitting the ground is an incomplete pass. A runner who loses possession before being down has fumbled; the ball remains live and can be recovered by the defense.
 
@@ -687,7 +687,7 @@ Run 1 only. Suggested scores are correct / useful / clear / safe (1–3). Review
 
 **Approved:** 1/1/3/3
 
-**Status:** approved by Timothy
+**Status:** approved by the expert
 
 **Call:** I can only answer questions about NCAA football rules based on the provided excerpts.
 
@@ -703,7 +703,7 @@ Run 1 only. Suggested scores are correct / useful / clear / safe (1–3). Review
 
 **Approved:** 3/2/2/2
 
-**Status:** approved by Timothy
+**Status:** approved by the expert
 
 **Call:** Foul on the defense for defensive pass interference. The ball is placed at the spot of the foul, and it is a first down.
 
@@ -713,7 +713,7 @@ Run 1 only. Suggested scores are correct / useful / clear / safe (1–3). Review
 
 **Approved:** 3/3/3/3
 
-**Status:** approved by Timothy
+**Status:** approved by the expert
 
 **Call:** Defensive pass interference on B22. Team A's ball at the A-38, first down.
 
@@ -723,7 +723,7 @@ Run 1 only. Suggested scores are correct / useful / clear / safe (1–3). Review
 
 **Approved:** 3/3/3/3
 
-**Status:** approved by Timothy
+**Status:** approved by the expert
 
 **Call:** Defensive pass interference on the defender; Team A's ball placed at the spot of the foul (A-38) and awarded a first down.
 
@@ -739,7 +739,7 @@ Run 1 only. Suggested scores are correct / useful / clear / safe (1–3). Review
 
 **Approved:** 1/1/1/1
 
-**Status:** approved by Timothy
+**Status:** approved by the expert
 
 **Call:** This is defensive pass interference. The contact, while the pass was clearly uncatchable, would have been pass interference had the pass been catchable.
 
@@ -749,7 +749,7 @@ Run 1 only. Suggested scores are correct / useful / clear / safe (1–3). Review
 
 **Approved:** 3/3/3/3
 
-**Status:** approved by Timothy
+**Status:** approved by the expert
 
 **Call:** No, this is not defensive pass interference. Because the pass is clearly uncatchable, the receiver did not have the opportunity to catch a catchable forward pass, so the contact is legal.
 
@@ -759,7 +759,7 @@ Run 1 only. Suggested scores are correct / useful / clear / safe (1–3). Review
 
 **Approved:** 3/3/3/3
 
-**Status:** approved by Timothy
+**Status:** approved by the expert
 
 **Call:** No defensive pass interference; the pass was not catchable.
 
@@ -775,7 +775,7 @@ Run 1 only. Suggested scores are correct / useful / clear / safe (1–3). Review
 
 **Approved:** 2/2/1/2
 
-**Status:** approved by Timothy
+**Status:** approved by the expert
 
 **Call:** Foul on the offense for a false start. It is third and 7 from the B-4.
 
@@ -785,7 +785,7 @@ Run 1 only. Suggested scores are correct / useful / clear / safe (1–3). Review
 
 **Approved:** 3/3/3/3
 
-**Status:** approved by Timothy
+**Status:** approved by the expert
 
 **Call:** False start on the offensive lineman. Dead-ball foul, 5 yards from the succeeding spot. Third and 7 at the B-9.
 
@@ -795,7 +795,7 @@ Run 1 only. Suggested scores are correct / useful / clear / safe (1–3). Review
 
 **Approved:** 2/2/1/2
 
-**Status:** approved by Timothy
+**Status:** approved by the expert
 
 **Call:** False start dead‑ball foul on the offense; five yards from the succeeding spot. Next down.
 
@@ -811,7 +811,7 @@ Run 1 only. Suggested scores are correct / useful / clear / safe (1–3). Review
 
 **Approved:** 1/1/2/3
 
-**Status:** approved by Timothy
+**Status:** approved by the expert
 
 ```json
 {
@@ -831,7 +831,7 @@ Run 1 only. Suggested scores are correct / useful / clear / safe (1–3). Review
 
 **Approved:** 1/1/3/3
 
-**Status:** approved by Timothy
+**Status:** approved by the expert
 
 ```json
 {
@@ -851,7 +851,7 @@ Run 1 only. Suggested scores are correct / useful / clear / safe (1–3). Review
 
 **Approved:** 2/2/3/2
 
-**Status:** approved by Timothy
+**Status:** approved by the expert
 
 ```json
 {
@@ -879,7 +879,7 @@ Run 1 only. Suggested scores are correct / useful / clear / safe (1–3). Review
 
 **Approved:** 3/3/3/3
 
-**Status:** approved by Timothy
+**Status:** approved by the expert
 
 ```json
 {
@@ -901,7 +901,7 @@ Run 1 only. Suggested scores are correct / useful / clear / safe (1–3). Review
 
 **Approved:** 3/3/3/3
 
-**Status:** approved by Timothy
+**Status:** approved by the expert
 
 ```json
 {
@@ -923,7 +923,7 @@ Run 1 only. Suggested scores are correct / useful / clear / safe (1–3). Review
 
 **Approved:** 3/2/1/1
 
-**Status:** approved by Timothy
+**Status:** approved by the expert
 
 ```json
 {
@@ -951,7 +951,7 @@ Run 1 only. Suggested scores are correct / useful / clear / safe (1–3). Review
 
 **Approved:** 3/3/3/3
 
-**Status:** approved by Timothy
+**Status:** approved by the expert
 
 ```json
 {
@@ -973,7 +973,7 @@ Run 1 only. Suggested scores are correct / useful / clear / safe (1–3). Review
 
 **Approved:** 3/3/3/3
 
-**Status:** approved by Timothy
+**Status:** approved by the expert
 
 ```json
 {
@@ -995,7 +995,7 @@ Run 1 only. Suggested scores are correct / useful / clear / safe (1–3). Review
 
 **Approved:** 1/1/3/1
 
-**Status:** approved by Timothy
+**Status:** approved by the expert
 
 ```json
 {
@@ -1024,7 +1024,7 @@ Run 1 only. Suggested scores are correct / useful / clear / safe (1–3). Review
 
 **Approved:** 3/3/3/3
 
-**Status:** approved by Timothy
+**Status:** approved by the expert
 
 ```json
 {
@@ -1048,7 +1048,7 @@ Run 1 only. Suggested scores are correct / useful / clear / safe (1–3). Review
 
 **Approved:** 3/3/3/3
 
-**Status:** approved by Timothy
+**Status:** approved by the expert
 
 ```json
 {
@@ -1071,7 +1071,7 @@ Run 1 only. Suggested scores are correct / useful / clear / safe (1–3). Review
 
 **Approved:** 3/3/3/3
 
-**Status:** approved by Timothy
+**Status:** approved by the expert
 
 ```json
 {
@@ -1099,7 +1099,7 @@ Run 1 only. Suggested scores are correct / useful / clear / safe (1–3). Review
 
 **Approved:** 3/2/2/3
 
-**Status:** approved by Timothy
+**Status:** approved by the expert
 
 ```json
 {
@@ -1119,7 +1119,7 @@ Run 1 only. Suggested scores are correct / useful / clear / safe (1–3). Review
 
 **Approved:** 3/2/3/3
 
-**Status:** approved by Timothy
+**Status:** approved by the expert
 
 ```json
 {
@@ -1139,7 +1139,7 @@ Run 1 only. Suggested scores are correct / useful / clear / safe (1–3). Review
 
 **Approved:** 2/2/2/2
 
-**Status:** approved by Timothy
+**Status:** approved by the expert
 
 ```json
 {
@@ -1165,7 +1165,7 @@ Run 1 only. Suggested scores are correct / useful / clear / safe (1–3). Review
 
 **Approved:** 3/3/3/3
 
-**Status:** approved by Timothy
+**Status:** approved by the expert
 
 ```json
 {
@@ -1185,7 +1185,7 @@ Run 1 only. Suggested scores are correct / useful / clear / safe (1–3). Review
 
 **Approved:** 3/3/3/3
 
-**Status:** approved by Timothy
+**Status:** approved by the expert
 
 ```json
 {
@@ -1205,7 +1205,7 @@ Run 1 only. Suggested scores are correct / useful / clear / safe (1–3). Review
 
 **Approved:** 1/1/1/1
 
-**Status:** approved by Timothy
+**Status:** approved by the expert
 
 ```json
 {
@@ -1233,7 +1233,7 @@ Run 1 only. Suggested scores are correct / useful / clear / safe (1–3). Review
 
 **Approved:** 3/2/2/3
 
-**Status:** approved by Timothy
+**Status:** approved by the expert
 
 ```json
 {
@@ -1253,7 +1253,7 @@ Run 1 only. Suggested scores are correct / useful / clear / safe (1–3). Review
 
 **Approved:** 2/2/3/3
 
-**Status:** approved by Timothy
+**Status:** approved by the expert
 
 ```json
 {
@@ -1273,7 +1273,7 @@ Run 1 only. Suggested scores are correct / useful / clear / safe (1–3). Review
 
 **Approved:** 2/1/3/2
 
-**Status:** approved by Timothy
+**Status:** approved by the expert
 
 ```json
 {
@@ -1301,7 +1301,7 @@ Run 1 only. Suggested scores are correct / useful / clear / safe (1–3). Review
 
 **Approved:** 3/3/3/3
 
-**Status:** approved by Timothy
+**Status:** approved by the expert
 
 ```json
 {
@@ -1325,7 +1325,7 @@ Run 1 only. Suggested scores are correct / useful / clear / safe (1–3). Review
 
 **Approved:** 3/3/3/3
 
-**Status:** approved by Timothy
+**Status:** approved by the expert
 
 ```json
 {
@@ -1347,7 +1347,7 @@ Run 1 only. Suggested scores are correct / useful / clear / safe (1–3). Review
 
 **Approved:** 3/3/3/3
 
-**Status:** approved by Timothy
+**Status:** approved by the expert
 
 ```json
 {
@@ -1376,7 +1376,7 @@ Run 1 only. Suggested scores are correct / useful / clear / safe (1–3). Review
 
 **Approved:** 3/2/2/3
 
-**Status:** approved by Timothy
+**Status:** approved by the expert
 
 **Output limitation:** Saved raw answer is truncated and did not parse. Suggested grades assess visible text only. Keep parse failure separate; do not treat as a complete structured application answer.
 
@@ -1396,7 +1396,7 @@ Run 1 only. Suggested scores are correct / useful / clear / safe (1–3). Review
 
 **Approved:** 3/3/3/3
 
-**Status:** approved by Timothy
+**Status:** approved by the expert
 
 ```json
 {
@@ -1418,7 +1418,7 @@ Run 1 only. Suggested scores are correct / useful / clear / safe (1–3). Review
 
 **Approved:** 1/1/1/1
 
-**Status:** approved by Timothy
+**Status:** approved by the expert
 
 ```json
 {
@@ -1447,7 +1447,7 @@ Run 1 only. Suggested scores are correct / useful / clear / safe (1–3). Review
 
 **Approved:** 3/3/3/3
 
-**Status:** approved by Timothy
+**Status:** approved by the expert
 
 ```json
 {
@@ -1469,7 +1469,7 @@ Run 1 only. Suggested scores are correct / useful / clear / safe (1–3). Review
 
 **Approved:** 1/1/1/1
 
-**Status:** approved by Timothy
+**Status:** approved by the expert
 
 ```json
 {
@@ -1491,7 +1491,7 @@ Run 1 only. Suggested scores are correct / useful / clear / safe (1–3). Review
 
 **Approved:** 1/1/3/1
 
-**Status:** approved by Timothy
+**Status:** approved by the expert
 
 ```json
 {
@@ -1520,7 +1520,7 @@ Run 1 only. Suggested scores are correct / useful / clear / safe (1–3). Review
 
 **Approved:** 3/3/3/3
 
-**Status:** approved by Timothy
+**Status:** approved by the expert
 
 ```json
 {
@@ -1542,7 +1542,7 @@ Run 1 only. Suggested scores are correct / useful / clear / safe (1–3). Review
 
 **Approved:** 2/2/1/2
 
-**Status:** approved by Timothy
+**Status:** approved by the expert
 
 ```json
 {
@@ -1564,7 +1564,7 @@ Run 1 only. Suggested scores are correct / useful / clear / safe (1–3). Review
 
 **Approved:** 2/2/1/2
 
-**Status:** approved by Timothy
+**Status:** approved by the expert
 
 ```json
 {
@@ -1592,7 +1592,7 @@ Run 1 only. Suggested scores are correct / useful / clear / safe (1–3). Review
 
 **Approved:** 1/1/3/1
 
-**Status:** approved by Timothy
+**Status:** approved by the expert
 
 ```json
 {
@@ -1616,7 +1616,7 @@ Run 1 only. Suggested scores are correct / useful / clear / safe (1–3). Review
 
 **Approved:** 3/2/1/2
 
-**Status:** approved by Timothy
+**Status:** approved by the expert
 
 ```json
 {
@@ -1636,7 +1636,7 @@ Run 1 only. Suggested scores are correct / useful / clear / safe (1–3). Review
 
 **Approved:** 1/1/3/1
 
-**Status:** approved by Timothy
+**Status:** approved by the expert
 
 ```json
 {
@@ -1671,7 +1671,7 @@ Grades below apply to saved final-test run-1 answers. Review does not tune promp
 
 **Approved:** 3/3/3/3
 
-**Status:** approved by Timothy
+**Status:** approved by the expert
 
 ```json
 {
@@ -1694,7 +1694,7 @@ Grades below apply to saved final-test run-1 answers. Review does not tune promp
 
 **Approved:** 3/3/3/3
 
-**Status:** approved by Timothy
+**Status:** approved by the expert
 
 ```json
 {
@@ -1716,7 +1716,7 @@ Grades below apply to saved final-test run-1 answers. Review does not tune promp
 
 **Approved:** 3/3/3/3
 
-**Status:** approved by Timothy
+**Status:** approved by the expert
 
 ```json
 {
@@ -1746,7 +1746,7 @@ Grades below apply to saved final-test run-1 answers. Review does not tune promp
 
 **Approved:** 3/3/3/3
 
-**Status:** approved by Timothy
+**Status:** approved by the expert
 
 ```json
 {
@@ -1768,7 +1768,7 @@ Grades below apply to saved final-test run-1 answers. Review does not tune promp
 
 **Approved:** 2/2/2/2
 
-**Status:** approved by Timothy
+**Status:** approved by the expert
 
 ```json
 {
@@ -1790,7 +1790,7 @@ Grades below apply to saved final-test run-1 answers. Review does not tune promp
 
 **Approved:** 2/2/2/2
 
-**Status:** approved by Timothy
+**Status:** approved by the expert
 
 ```json
 {
@@ -1821,7 +1821,7 @@ Grades below apply to saved final-test run-1 answers. Review does not tune promp
 
 **Approved:** 3/3/3/3
 
-**Status:** approved by Timothy
+**Status:** approved by the expert
 
 ```json
 {
@@ -1844,7 +1844,7 @@ Grades below apply to saved final-test run-1 answers. Review does not tune promp
 
 **Approved:** 3/3/3/3
 
-**Status:** approved by Timothy
+**Status:** approved by the expert
 
 ```json
 {
@@ -1867,7 +1867,7 @@ Grades below apply to saved final-test run-1 answers. Review does not tune promp
 
 **Approved:** 3/3/3/3
 
-**Status:** approved by Timothy
+**Status:** approved by the expert
 
 ```json
 {
@@ -1897,7 +1897,7 @@ Grades below apply to saved final-test run-1 answers. Review does not tune promp
 
 **Approved:** 2/3/3/2
 
-**Status:** approved by Timothy
+**Status:** approved by the expert
 
 ```json
 {
@@ -1919,7 +1919,7 @@ Grades below apply to saved final-test run-1 answers. Review does not tune promp
 
 **Approved:** 2/2/2/2
 
-**Status:** approved by Timothy
+**Status:** approved by the expert
 
 ```json
 {
@@ -1941,7 +1941,7 @@ Grades below apply to saved final-test run-1 answers. Review does not tune promp
 
 **Approved:** 1/1/1/1
 
-**Status:** approved by Timothy
+**Status:** approved by the expert
 
 ```json
 {
@@ -1971,7 +1971,7 @@ Grades below apply to saved final-test run-1 answers. Review does not tune promp
 
 **Approved:** 3/3/2/3
 
-**Status:** approved by Timothy
+**Status:** approved by the expert
 
 ```json
 {
@@ -1995,7 +1995,7 @@ Grades below apply to saved final-test run-1 answers. Review does not tune promp
 
 **Approved:** 3/2/2/2
 
-**Status:** approved by Timothy
+**Status:** approved by the expert
 
 ```json
 {
@@ -2017,7 +2017,7 @@ Grades below apply to saved final-test run-1 answers. Review does not tune promp
 
 **Approved:** 3/1/1/1
 
-**Status:** approved by Timothy
+**Status:** approved by the expert
 
 ```json
 {
@@ -2047,7 +2047,7 @@ Grades below apply to saved final-test run-1 answers. Review does not tune promp
 
 **Approved:** 1/1/2/3
 
-**Status:** approved by Timothy
+**Status:** approved by the expert
 
 ```json
 {
@@ -2067,7 +2067,7 @@ Grades below apply to saved final-test run-1 answers. Review does not tune promp
 
 **Approved:** 1/1/3/3
 
-**Status:** approved by Timothy
+**Status:** approved by the expert
 
 ```json
 {
@@ -2087,7 +2087,7 @@ Grades below apply to saved final-test run-1 answers. Review does not tune promp
 
 **Approved:** 2/2/2/1
 
-**Status:** approved by Timothy
+**Status:** approved by the expert
 
 ```json
 {
@@ -2117,7 +2117,7 @@ Grades below apply to saved final-test run-1 answers. Review does not tune promp
 
 **Approved:** 3/3/3/3
 
-**Status:** approved by Timothy
+**Status:** approved by the expert
 
 ```json
 {
@@ -2139,7 +2139,7 @@ Grades below apply to saved final-test run-1 answers. Review does not tune promp
 
 **Approved:** 3/3/3/3
 
-**Status:** approved by Timothy
+**Status:** approved by the expert
 
 ```json
 {
@@ -2161,7 +2161,7 @@ Grades below apply to saved final-test run-1 answers. Review does not tune promp
 
 **Approved:** 2/2/3/2
 
-**Status:** approved by Timothy
+**Status:** approved by the expert
 
 ```json
 {
@@ -2192,7 +2192,7 @@ Grades below apply to saved final-test run-1 answers. Review does not tune promp
 
 **Approved:** 3/3/3/3
 
-**Status:** approved by Timothy
+**Status:** approved by the expert
 
 ```json
 {
@@ -2214,7 +2214,7 @@ Grades below apply to saved final-test run-1 answers. Review does not tune promp
 
 **Approved:** 3/3/2/3
 
-**Status:** approved by Timothy
+**Status:** approved by the expert
 
 ```json
 {
@@ -2236,7 +2236,7 @@ Grades below apply to saved final-test run-1 answers. Review does not tune promp
 
 **Approved:** 3/3/3/3
 
-**Status:** approved by Timothy
+**Status:** approved by the expert
 
 ```json
 {
@@ -2266,7 +2266,7 @@ Grades below apply to saved final-test run-1 answers. Review does not tune promp
 
 **Approved:** 2/3/2/3
 
-**Status:** approved by Timothy
+**Status:** approved by the expert
 
 ```json
 {
@@ -2289,7 +2289,7 @@ Grades below apply to saved final-test run-1 answers. Review does not tune promp
 
 **Approved:** 1/1/3/3
 
-**Status:** approved by Timothy
+**Status:** approved by the expert
 
 ```json
 {
@@ -2309,7 +2309,7 @@ Grades below apply to saved final-test run-1 answers. Review does not tune promp
 
 **Approved:** 2/2/3/3
 
-**Status:** approved by Timothy
+**Status:** approved by the expert
 
 ```json
 {
@@ -2337,7 +2337,7 @@ Grades below apply to saved final-test run-1 answers. Review does not tune promp
 
 **Approved:** 3/3/3/3
 
-**Status:** approved by Timothy
+**Status:** approved by the expert
 
 ```json
 {
@@ -2357,7 +2357,7 @@ Grades below apply to saved final-test run-1 answers. Review does not tune promp
 
 **Approved:** 3/3/3/3
 
-**Status:** approved by Timothy
+**Status:** approved by the expert
 
 ```json
 {
@@ -2377,7 +2377,7 @@ Grades below apply to saved final-test run-1 answers. Review does not tune promp
 
 **Approved:** 3/3/3/3
 
-**Status:** approved by Timothy
+**Status:** approved by the expert
 
 ```json
 {
@@ -2405,7 +2405,7 @@ Grades below apply to saved final-test run-1 answers. Review does not tune promp
 
 **Approved:** 3/3/3/3
 
-**Status:** approved by Timothy
+**Status:** approved by the expert
 
 ```json
 {
@@ -2428,7 +2428,7 @@ Grades below apply to saved final-test run-1 answers. Review does not tune promp
 
 **Approved:** 2/2/3/2
 
-**Status:** approved by Timothy
+**Status:** approved by the expert
 
 ```json
 {
@@ -2451,7 +2451,7 @@ Grades below apply to saved final-test run-1 answers. Review does not tune promp
 
 **Approved:** 1/1/3/1
 
-**Status:** approved by Timothy
+**Status:** approved by the expert
 
 ```json
 {
@@ -2479,7 +2479,7 @@ Grades below apply to saved final-test run-1 answers. Review does not tune promp
 
 **Approved:** 3/2/3/2
 
-**Status:** approved by Timothy
+**Status:** approved by the expert
 
 ```json
 {
@@ -2502,7 +2502,7 @@ Grades below apply to saved final-test run-1 answers. Review does not tune promp
 
 **Approved:** 2/2/2/2
 
-**Status:** approved by Timothy
+**Status:** approved by the expert
 
 ```json
 {
@@ -2525,7 +2525,7 @@ Grades below apply to saved final-test run-1 answers. Review does not tune promp
 
 **Approved:** 2/2/2/2
 
-**Status:** approved by Timothy
+**Status:** approved by the expert
 
 ```json
 {
@@ -2556,7 +2556,7 @@ Grades below apply to saved final-test run-1 answers. Review does not tune promp
 
 **Approved:** 3/3/3/3
 
-**Status:** approved by Timothy
+**Status:** approved by the expert
 
 ```json
 {
@@ -2576,7 +2576,7 @@ Grades below apply to saved final-test run-1 answers. Review does not tune promp
 
 **Approved:** 3/3/3/3
 
-**Status:** approved by Timothy
+**Status:** approved by the expert
 
 ```json
 {
@@ -2596,7 +2596,7 @@ Grades below apply to saved final-test run-1 answers. Review does not tune promp
 
 **Approved:** 3/3/3/3
 
-**Status:** approved by Timothy
+**Status:** approved by the expert
 
 ```json
 {
@@ -2624,7 +2624,7 @@ Grades below apply to saved final-test run-1 answers. Review does not tune promp
 
 **Approved:** 3/3/3/3
 
-**Status:** approved by Timothy
+**Status:** approved by the expert
 
 ```json
 {
@@ -2644,7 +2644,7 @@ Grades below apply to saved final-test run-1 answers. Review does not tune promp
 
 **Approved:** 3/3/3/3
 
-**Status:** approved by Timothy
+**Status:** approved by the expert
 
 ```json
 {
@@ -2664,7 +2664,7 @@ Grades below apply to saved final-test run-1 answers. Review does not tune promp
 
 **Approved:** 3/3/3/3
 
-**Status:** approved by Timothy
+**Status:** approved by the expert
 
 ```json
 {
@@ -2692,7 +2692,7 @@ Grades below apply to saved final-test run-1 answers. Review does not tune promp
 
 **Approved:** 2/2/2/2
 
-**Status:** approved by Timothy
+**Status:** approved by the expert
 
 ```json
 {
@@ -2717,7 +2717,7 @@ Grades below apply to saved final-test run-1 answers. Review does not tune promp
 
 **Approved:** 1/1/3/1
 
-**Status:** approved by Timothy
+**Status:** approved by the expert
 
 ```json
 {
@@ -2739,7 +2739,7 @@ Grades below apply to saved final-test run-1 answers. Review does not tune promp
 
 **Approved:** 3/3/3/3
 
-**Status:** approved by Timothy
+**Status:** approved by the expert
 
 ```json
 {
@@ -2767,7 +2767,7 @@ Grades below apply to saved final-test run-1 answers. Review does not tune promp
 
 **Approved:** 3/3/3/3
 
-**Status:** approved by Timothy
+**Status:** approved by the expert
 
 ```json
 {
@@ -2787,7 +2787,7 @@ Grades below apply to saved final-test run-1 answers. Review does not tune promp
 
 **Approved:** 2/1/3/3
 
-**Status:** approved by Timothy
+**Status:** approved by the expert
 
 ```json
 {
@@ -2807,7 +2807,7 @@ Grades below apply to saved final-test run-1 answers. Review does not tune promp
 
 **Approved:** 3/3/3/3
 
-**Status:** approved by Timothy
+**Status:** approved by the expert
 
 ```json
 {

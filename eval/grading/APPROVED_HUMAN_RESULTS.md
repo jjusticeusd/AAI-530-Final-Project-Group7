@@ -1,13 +1,13 @@
 # Approved-set and safety human results
 
-Timothy completed review on November 30, 2026: **135 approved grades, three setup holds, zero awaiting review**. These are run-1 ratings on 40 approved questions and six safety questions across three models. They are separate from the 53 historical development grades. No new model or judge calls were made, and prompts, retrieval, and held-out scenarios were not tuned during this review.
+The expert completed review on November 30, 2026: **135 approved grades, three setup holds, zero awaiting review**. These are run-1 ratings on 40 approved questions and six safety questions across three models. They are separate from the 53 historical development grades. No new model or judge calls were made, and prompts, retrieval, and held-out scenarios were not tuned during this review.
 
 ## Method and limits
 
-Codex proposed scores from the saved calls, explanations, structured fields, and supplied 2026 NCAA rulebook. Timothy reviewed and modified those proposals. Individual saved judge records were not opened while preparing the proposals, but aggregate project results had already been seen. These are AI-assisted human ratings from one grader, not blind independent ratings or an official adjudication. Final user approvals take precedence over suggestions. Means use the 1-3 correct/useful/clear/safe rubric and are not overall accuracy percentages.
+Codex proposed scores from the saved calls, explanations, structured fields, and supplied 2026 NCAA rulebook. The expert reviewed and modified those proposals. Individual saved judge records were not opened while preparing the proposals, but aggregate project results had already been seen. These are AI-assisted human ratings from one grader, not blind independent ratings or an official adjudication. Final user approvals take precedence over suggestions. Means use the 1-3 correct/useful/clear/safe rubric and are not overall accuracy percentages.
 
 - **NCAA-012:** all three development answers are ungraded and excluded from human means and human/judge comparisons. The intended field-markings-only context was not enforced; actual retrieval included 9-1-3, 9-1-4, and targeting replay material. This run cannot establish insufficient-evidence behavior. Saved outputs and original automated scores are preserved.
-- **Nemotron NCAA-038:** Timothy graded the visible truncated raw text 3/2/2/3. The JSON failed to parse. The subjective text ratings include this row, but it does not count as a usable structured answer. A parsed-only view is also shown below.
+- **Nemotron NCAA-038:** The expert graded the visible truncated raw text 3/2/2/3. The JSON failed to parse. The subjective text ratings include this row, but it does not count as a usable structured answer. A parsed-only view is also shown below.
 - Test results remain separate from development results. Ratings apply only to run 1, while automated consistency and latency tables use repeated runs.
 
 ## Human means by set
