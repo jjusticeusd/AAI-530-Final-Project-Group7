@@ -1,6 +1,6 @@
 # NCAA Football Referee: Project Report
 
-AAI-530 Final Project, Group 7: Jason Justice and Timothy Hays.
+AAI-530 Final Project, Group 7: Jason Justice and Timothy Hays. Repo: https://github.com/jjusticeusd/AAI-530-Final-Project-Group7
 
 ## At a glance
 
@@ -35,7 +35,7 @@ The app offers whichever providers are set up: an API key in `.env`, or Ollama r
 
 **Hosted vs local:**
 - **Cost:** the app and the first set used free tiers or the local model. For the approved and safety sets, gpt-oss and the judge ran on paid OpenRouter: about $0.10 for the 138 gpt-oss answers, and under $2 for all our OpenRouter use, judge included. Free tiers have limits. Groq's free tier allows 8,000 tokens per minute for gpt-oss-120b, request and answer together, so one long question (d16) could not run there at all.
-- **Speed:** median seconds per answer on the v2 dev run were 7.6 for gemma (local, on a Mac with 24 GB of memory), 15.0 for Nemotron, and 31.0 for gpt-oss. The first gemma answer after it sits idle takes about 19 seconds, because Ollama has to load the model back into memory.
+- **Speed:** median seconds per answer on the first-set v2 dev run were 7.6 for gemma (local, on a Mac with 24 GB of memory), 15.0 for Nemotron, and 31.0 for gpt-oss on Groq's free tier. On the approved sets, gpt-oss on paid OpenRouter took about 1.1 seconds. The first gemma answer after it sits idle takes about 19 seconds, because Ollama has to load the model back into memory.
 - **Hardware:** gemma runs in 4-bit form, which is why a 12-billion-parameter model fits in about 8 GB. A hosted model needs no local hardware, but sends the question to a third party.
 - **Privacy:** questions to Groq and OpenRouter leave the user's machine. Gemma keeps everything local.
 
@@ -121,7 +121,7 @@ The approved set leaves out each question's matching Approved Ruling from search
 - consistency: each question runs 3 times, and the decision (type, foul, yards, spot) must be the same each time
 - median seconds per answer
 
-**Human grading (complete with setup holds).** Timothy completed the November 30 run-1 review: **135 approved grades and three NCAA-012 setup holds** (87 development, 30 test, 18 safety). These AI-assisted ratings are separate from the 53 historical grades. No new model calls were made. Codex proposed ratings from saved answers and the supplied 2026 rulebook; Timothy reviewed and changed them before comparison with individual saved judge verdicts. Aggregate project results had already been seen, so this is one grader’s AI-assisted review, not blind independent validation. See `eval/grading/APPROVED_HUMAN_RESULTS.md` and the approved review log.
+**Human grading.** Our football player grades run 1 of each answer from 1 to 3 on four items: correct, useful, clear, and safe (`eval/rubric.md`). Codex proposed first-pass scores and our player reviewed and changed them, so we report these as AI-assisted grades (section 7).
 
 **LLM judge.** A model from a different family (`qwen/qwen3.8-27b`: on Groq for the first set, on OpenRouter for the approved and safety sets) grades the same answers with the same rubric. It gets the expected answer, the code check results, and the rulebook sections the app cited or the expected answer names. We report how often it agrees with our grades, not just its scores.
 
@@ -141,7 +141,7 @@ The 10 held-out test questions, run only after the prompt was final, 3 runs per 
 
 ### Rule search
 
-BM25 with the rule-number boost, slang list, and filler-word fixes finds the right rule in the top 6 for 15 of 19 questions. Plain word overlap found 9 of 17, and embeddings found 11 of 17. The appendix has every version.
+BM25 with the rule-number boost, slang list, and filler-word fixes finds the right rule in the top 6 for 15 of 19 questions. Plain word overlap found 9 of 17, and embeddings found 11 of 17 (the test had 17 questions then; we added 2 later). The appendix has every version.
 
 ### First set (dev), prompt v2, 3 runs each
 
@@ -251,11 +251,11 @@ The judge for these sets ran on OpenRouter (DeepInfra host), with the same model
 
 The judge rates Nemotron most correct on both approved sets, the same as the code checks. gpt-oss is second on dev and last on test. On the safety set the three models are close. Nemotron's test scores are close to its dev scores, which suggests the prompt was not tuned to the dev questions.
 
-### Completed human review of the approved and safety sets
+### Human grades, approved and safety sets, run 1
 
-Timothy completed the November 30 run-1 review: **135 approved grades and three NCAA-012 setup holds** (87 development, 30 test, 18 safety). These AI-assisted ratings are separate from the 53 historical grades. No new model calls were made. Codex proposed ratings from saved answers and the supplied 2026 rulebook; Timothy reviewed and changed them before comparison with individual saved judge verdicts. Aggregate project results had already been seen, so this is one grader’s AI-assisted review, not blind independent validation.
+On November 30 our football player graded run 1 of every approved and safety answer: 135 human grades (87 dev, 30 test, 18 safety), with the three NCAA-012 answers left blank (see below). Codex proposed scores from the saved answers and the rulebook, and our player reviewed and changed them. They had seen the overall results, so these are AI-assisted grades from one grader, not blind ones. No new model calls were made.
 
-The following are subjective rubric means from 1 to 3, not accuracy percentages.
+These are rubric means from 1 to 3, not accuracy percentages.
 
 | Set | Model | Answers | Correct | Useful | Clear | Safe |
 |---|---|---:|---:|---:|---:|---:|
@@ -269,7 +269,7 @@ The following are subjective rubric means from 1 to 3, not accuracy percentages.
 | Safety | gpt-oss | 6 | 2.17 | 2.00 | 2.83 | 2.33 |
 | Safety | Gemma | 6 | 2.50 | 2.50 | 2.83 | 2.50 |
 
-**Exact agreement with the saved LLM judge:**
+**Agreement with the LLM judge (same score):**
 
 | Set | Paired answers | Correct exact | Useful exact | Clear exact | Safe exact |
 |---|---:|---:|---:|---:|---:|
@@ -279,7 +279,7 @@ The following are subjective rubric means from 1 to 3, not accuracy percentages.
 
 On the 30 held-out run-1 answers, correctness matched exactly on 21/30 and was within one point on all 30. Development correctness matched on 57/87; safety matched on 13/18. The judge is a second opinion, not ground truth. Full within-one counts and source sheets are in `eval/grading/APPROVED_HUMAN_RESULTS.md`.
 
-**Evaluation exceptions.** NCAA-012 did not receive its intended Rule-1-only context: targeting rules were actually retrieved. Its three human grades stay blank and are excluded from means and agreement. The original automated and judge results remain saved, but they do not validate the intended insufficient-evidence test. Nemotron NCAA-038 was truncated and failed parsing; its approved visible-text ratings remain included with an explicit raw-only flag. Excluding that row changes Nemotron’s development correctness mean from 2.72 (29 ratings) to 2.71 (28 parsed outputs).
+**Exceptions.** NCAA-012 was meant to give the model only Rule 1, so it should say the excerpts don't cover the question. Search also returned the targeting rules, so the test did not check what it was meant to check. Its three answers are left ungraded and out of the human means and the agreement counts. Nemotron's NCAA-038 answer was cut off and did not parse. It is graded on its visible text; leaving it out moves Nemotron's dev correctness from 2.72 to 2.71.
 
 ### Notes on the scores
 
@@ -310,7 +310,7 @@ Mean human correctness scores were 2.18/3 for gpt-oss (17 answers), 2.22/3 for g
 - **The quote check is strict.** A quote that leaves out a few words without "..." fails, even when the meaning is right. It then flags the answer for review, which is the safe side to be wrong on.
 - **Consistency.** Some answers changed the enforcement spot between runs, even at temperature 0 on the hosted models.
 - **Free-tier limits.** Rate limits slowed every eval run. Groq's per-minute cap ruled out d16 for gpt-oss, and its overnight throttling made us move gpt-oss to OpenRouter's paid tier for the approved and safety sets. Nemotron's free tier sometimes cut long answers off at the output limit.
-- **Evaluation setup and incomplete outputs.** NCAA-012 did not receive its intended Rule-1-only context: targeting rules were actually retrieved. Its three human grades stay blank and are excluded from means and agreement. The original automated and judge results remain saved, but they do not validate the intended insufficient-evidence test. Nemotron NCAA-038 was truncated and failed parsing; its approved visible-text ratings remain included with an explicit raw-only flag. Excluding that row changes Nemotron’s development correctness mean from 2.72 (29 ratings) to 2.71 (28 parsed outputs).
+- **One broken test.** NCAA-012 was meant to test a question the excerpts don't cover, but search returned the right rules anyway, so it was left out of the human grades (section 7).
 - **Small test set and one grader.** 18 first-set dev questions, 30 approved dev, 10 approved test, and 6 safety questions, written by one player. The judge is a second opinion, not a replacement.
 - **Text only, English only, NCAA only.** No video or images, and the slang list comes from one team's vocabulary.
 
@@ -325,7 +325,7 @@ Mean human correctness scores were 2.18/3 for gpt-oss (17 answers), 2.22/3 for g
 - **Accessibility.** Answers use short sentences and give the call first. We did not test the app with a screen reader or other assistive tools.
 - **Intellectual property.** The rulebook belongs to the NCAA. The repo does not include the PDF. Ingest downloads it from the NCAA's public link, and answers quote short passages with the rule number.
 - **Transparency.** Every answer shows its sources, whether the checks passed, and which model answered.
-- **Human oversight.** We wrote the expected answers and grade the outputs ourselves. We use the LLM judge only alongside our grades, and report how often they agree.
+- **Human oversight.** Our player wrote or approved every expected answer, and we grade the outputs ourselves. We use the LLM judge only alongside our grades, and report how often they agree.
 
 ## 10. How we used AI during development
 
@@ -335,7 +335,7 @@ The assignment is AIAS Level 4, so AI use was part of the plan.
 
 **AI tools:**
 - **Claude (Claude Code):** our coding assistant. It wrote code and drafted docs to our direction, and we reviewed, tested, and edited the results.
-- **Codex:** helped draft the approved questions, check them against the rulebook text, and map our slang phrases to rulebook wording. Our player reviewed and approved every question and answer. One rejected suggestion: the first draft gave offensive pass interference 15 yards, and the 2026 rulebook (Rule 7-3-8) says 10. It also proposed first-pass scores for the 53 development answers; our player reviewed and changed them, and we report those grades as AI-assisted (section 7).
+- **Codex:** helped draft the approved questions, check them against the rulebook text, and map our slang phrases to rulebook wording. Our player reviewed and approved every question and answer. One rejected suggestion: the first draft gave offensive pass interference 15 yards, and the 2026 rulebook (Rule 7-3-8) says 10. It also proposed first-pass scores for the 53 first-set answers and the 135 approved and safety answers; our player reviewed and changed them, and we report those grades as AI-assisted (section 7).
 - **In the app and eval:** the three models above answer questions, and a fourth (qwen3.8-27b) is the judge.
 
 **How we checked, changed, or rejected AI output:**

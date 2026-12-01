@@ -1,6 +1,6 @@
 # V2 human grading results
 
-Timothy approved grades for all 53 available run-1 answers on November 23, 2026. These answer Jason’s historical 18 development questions; they are not final-test scores or results on the separate approved 40-case dataset. Groq d16 has no response and is excluded, not assigned zero. No new model calls were made.
+Timothy approved grades for all 53 available run-1 answers on November 23, 2026. These answer Jason's historical 18 development questions; they are not final-test scores or results on the separate approved 40-case dataset. Groq d16 has no response and is excluded, not assigned zero. No new model calls were made.
 
 ## Human scores
 

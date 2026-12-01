@@ -1,6 +1,6 @@
 # NCAA Football Referee
 
-AAI-530 Final Project, Group 7: Jason Justice and Timothy Hays.
+AAI-530 Final Project, Group 7: Jason Justice and Timothy Hays. Repo: https://github.com/jjusticeusd/AAI-530-Final-Project-Group7
 
 Ask an NCAA football rules question or describe a play, and get a ruling that cites rule numbers from the official 2026 NCAA Football Rules and Interpretations. The app searches the rulebook, asks a model for a structured ruling (call, yards, enforcement spot, rules, quote), then checks in code that every cited rule and the quote came from the rulebook text the model was given.
 
@@ -37,7 +37,7 @@ Works on macOS and Windows.
    - A free OpenRouter API key: https://openrouter.ai/keys (Nemotron, the default model), or
    - A free Groq API key: https://console.groq.com/keys (gpt-oss-120b), or
    - [Ollama](https://ollama.com) running locally with `ollama pull gemma3:12b` (no key needed, about 8 GB).
-3. Copy `.env.example` to `.env` and add your key(s). Never commit `.env`.
+3. Copy `.env.example` to `.env` and fill in `OPENROUTER_API_KEY`, `GROQ_API_KEY`, or both. `OLLAMA_URL` defaults to `http://localhost:11434`. Never commit `.env`.
 4. Download the rulebook into `data/` and split it by rule number:
    ```
    uv run python -m referee.ingest
@@ -62,7 +62,7 @@ uv run python eval/run_eval.py --scenarios eval/scenarios_approved.csv --split d
 uv run python eval/run_eval.py --scenarios eval/scenarios_approved.csv --split dev --summary
 ```
 
-By default the eval runs gpt-oss-120b and Nemotron on OpenRouter and gemma on Ollama, skipping any that are not set up. [`eval/README.md`](eval/README.md) has the LLM judge, the safety set, and human grading. Human review is complete: 135 approved run-1 ratings, with three NCAA-012 answers held for a context setup defect. On the 30 held-out answers, human correctness means were 2.60/3 for Nemotron and 2.40/3 for both gpt-oss and Gemma. These are rubric means, not accuracy percentages. See [the human results and judge comparison](eval/grading/APPROVED_HUMAN_RESULTS.md).
+By default the eval runs gpt-oss-120b and Nemotron on OpenRouter and gemma on Ollama, skipping any that are not set up. [`eval/README.md`](eval/README.md) has the LLM judge, the safety set, and human grading. Human grades on the 10 test questions: correct 2.60/3 for Nemotron and 2.40/3 for gpt-oss and gemma. See [the human results and judge comparison](eval/grading/APPROVED_HUMAN_RESULTS.md).
 
 ## Tests and lint
 
