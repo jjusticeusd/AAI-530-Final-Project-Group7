@@ -123,7 +123,7 @@ The approved set leaves out each question's matching Approved Ruling from search
 - consistency: each question runs 3 times, and the decision (type, foul, yards, spot) must be the same each time
 - median seconds per answer
 
-**Human grading.** Our football player grades run 1 of each approved-set answer from 1 to 3 on four items: correct, useful, clear, and safe (`eval/rubric.md`), in the grading sheets in `eval/results/scenarios_approved/`. The grading is done without looking at the judge's scores.
+**Human grading (approved set, pending).** Our football player grades run 1 of each approved-set answer from 1 to 3 on four items: correct, useful, clear, and safe (`eval/rubric.md`), in the grading sheets in `eval/results/scenarios_approved/`. The grading is done without looking at the judge's scores.
 
 **LLM judge.** A model from a different family (`qwen/qwen3.8-27b`: on Groq for the first set, on OpenRouter for the approved and safety sets) grades the same answers with the same rubric. It gets the expected answer, the code check results, and the rulebook sections the app cited or the expected answer names. We report how often it agrees with our grades, not just its scores.
 
@@ -253,13 +253,28 @@ The judge for these sets ran on OpenRouter (DeepInfra host), with the same model
 
 The judge rates Nemotron most correct on both approved sets, the same as the code checks. gpt-oss is second on dev and last on test. On the safety set the three models are close. Nemotron's test scores are close to its dev scores, which suggests the prompt was not tuned to the dev questions.
 
-**Agreement with our grades:** [same score and within-1 rates from `judge.py --compare` on the approved set].
+**Agreement with human grades (approved set):** pending human review of the approved-set sheets. The historical comparison below does not score these newer answers.
 
 ### Notes on the scores
 
 - **Type label.** The approved questions were converted to our format with a "rule" or "play" label. Many "type" misses are answers that are right but labeled the other way, so we left type out of the approved tables.
 - **Previous vs succeeding spot.** For a false start or delay of game, the expected answer says "succeeding spot" and the models say "previous spot". Before the snap, these are the same place, so a few spot misses (for example NCAA-003) are scoring misses, not wrong rulings.
 - **Skipped answers.** When a model gives no answer after its retries, the runner skips that question and moves on. A rerun fills in the gaps. Parsed counts below the full total in the tables above show where this happened.
+
+### Completed human review of the historical development set
+
+Timothy approved all 53 available v2 run-1 answers on November 23, 2026. Codex proposed scores and reasons without reading individual saved judge scores; Timothy reviewed and modified them before comparison. These are AI-assisted human ratings, not fully blind independent ratings. The AI had seen aggregate report results. Groq d16 had no saved answer and was excluded. See `eval/grading/V2_HUMAN_RESULTS.md`.
+
+**Agreement with our v2 human grades (53 paired run-1 answers):**
+
+| Criterion | Exact agreement | Within one point |
+|---|---:|---:|
+| correct | 38/53 | 53/53 |
+| useful | 40/53 | 52/53 |
+| clear | 36/53 | 52/53 |
+| safe | 39/53 | 51/53 |
+
+Mean human correctness scores were 2.18/3 for gpt-oss (17 answers), 2.22/3 for gemma (18), and 2.78/3 for Nemotron (18). These are rubric means, not overall accuracy percentages. They apply to the historical 18-question development set, not the separate approved 30/10 set or final tests.
 
 ## 8. Limitations and failure modes
 

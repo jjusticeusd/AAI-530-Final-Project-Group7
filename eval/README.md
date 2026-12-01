@@ -36,4 +36,14 @@ Grade in `results/scenarios_approved/v2_rag_dev_grading.csv` and `v2_rag_test_gr
 uv run python eval/judge.py eval/results/scenarios_approved/v2_rag_*.jsonl --compare eval/results/scenarios_approved/v2_rag_dev_grading.csv eval/results/scenarios_approved/v2_rag_test_grading.csv
 ```
 
-`grading/` holds an earlier review of the first set's v2 answers with AI-suggested scores. It is not the grading sheet.
+### Completed historical review
+
+Timothy approved all **53 available run-1 answers** on the first set's 18 development questions. The approved scores are in `results/v2_rag_dev_grading.csv`, with separate AI suggestions and final human fields in `grading/v2_suggested_review.csv`. See [the reviewed answers](grading/V2_REVIEW.md) and [human results and judge comparison](grading/V2_HUMAN_RESULTS.md). V1 human grading remains incomplete.
+
+Rebuild this historical summary without model calls:
+
+```sh
+uv run python eval/summarize_human_grades.py
+```
+
+These ratings do not grade the newer approved or safety results. Main already contains the approved 10-case final-test run; this reconciliation makes no new model calls. Preserve those results and keep later development separate from that final evaluation.

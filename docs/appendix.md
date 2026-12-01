@@ -173,6 +173,8 @@ v1 is the same as v2 without the "Penalty (from 9-1)" sentence in the second par
 
 **Human rubric** (`eval/rubric.md`): Timothy scores correct, useful, clear, and safe from 1 to 3 on run 1 of each approved-set answer, in `eval/results/scenarios_approved/v2_rag_dev_grading.csv` and `v2_rag_test_grading.csv`.
 
+**Human grading status:** Timothy approved all 53 available historical v2 development answers, saved in `eval/results/v2_rag_dev_grading.csv`. The approved-set and safety sheets above remain ungraded. See `eval/grading/V2_HUMAN_RESULTS.md` for the historical human/judge comparison and its AI-assisted methodology. No new model calls were made for this reconciliation.
+
 **LLM judge** (`eval/judge.py`): `qwen/qwen3.8-27b`, temperature 0, on Groq for the first set and on OpenRouter (DeepInfra host) for the approved and safety sets. On the 12 answers both hosts scored, they gave the same four scores on 8. The system prompt is below, with the rubric inserted at `{rubric}`. The user message has the question, the expected answer, the app's JSON, the code check results, and the rulebook sections the app cited or the expected answer names.
 
 ````

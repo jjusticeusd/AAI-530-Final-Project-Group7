@@ -22,7 +22,7 @@ The spec asks the intro to cover each of these:
 - Ask gemma one question in the 5 minutes before step 6. The first answer after it unloads takes about 19 seconds instead of 5.
 - Make sure no eval or judge run is going, so the summary step shows final numbers.
 - Open `referee/prompts/v2.md` and `eval/scenarios_approved.csv` in the editor, and have a terminal ready in the repo.
-- Timothy grades before the judge comparison. Fill in the agreement numbers from `judge.py --compare`. If he has not graded by recording day, cut the judge half of step 8.
+- Human grading is complete for 53 historical development answers, with results in `eval/grading/V2_HUMAN_RESULTS.md`. The newer approved and safety sheets remain ungraded. For the historical comparison, use `uv run python eval/summarize_human_grades.py`. Show an approved-set human/judge comparison only after those separate grades are complete.
 - Commit before recording. The summary command rewrites the summary and grading files (entered grades are kept), so a commit shows if anything shifts.
 
 ### Script
@@ -52,7 +52,7 @@ Numbers below are from the v2 run on the approved test set. gpt-oss ran through 
 >
 > Nemotron, hosted, was the most accurate: every enforcement spot right, and 6 of 8 yard counts. The local model, gemma at 12 billion parameters, got every foul call right and gave the same answer every time in about 8 seconds on my laptop, but it left out the yards on two fouls. gpt-oss was the fastest, about a second per answer, but the least consistent, and twice it said the rules it was given did not cover the question. All three models cited the wrong rule on one kick question, even though the next snap was right.
 >
-> The code checks catch numbers, not reasoning. On a dev question, gemma called pass interference on a pass that was clearly uncatchable. That's why Timothy also graded every answer, and why we checked how often an LLM judge agrees with him: [agreement numbers].
+> The code checks catch numbers, not reasoning. On a dev question, gemma called pass interference on a pass that was clearly uncatchable. That's why we also used human review. Timothy approved 53 answers from the earlier development run. On those answers, the judge agreed exactly on correctness in 38 of 53 cases. These human ratings were assisted by AI suggestions. Human review of the newer approved and safety results is still pending; the historical agreement does not measure these test answers.
 
 ### Future improvements (Jason, closing)
 
