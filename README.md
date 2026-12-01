@@ -62,7 +62,7 @@ uv run python eval/run_eval.py --scenarios eval/scenarios_approved.csv --split d
 uv run python eval/run_eval.py --scenarios eval/scenarios_approved.csv --split dev --summary
 ```
 
-By default the eval runs gpt-oss-120b and Nemotron on OpenRouter and gemma on Ollama, skipping any that are not set up. [`eval/README.md`](eval/README.md) has the LLM judge, the safety set, and human grading.
+By default the eval runs gpt-oss-120b and Nemotron on OpenRouter and gemma on Ollama, skipping any that are not set up. [`eval/README.md`](eval/README.md) has the LLM judge, the safety set, and human grading. Human review is complete: 135 approved run-1 ratings, with three NCAA-012 answers held for a context setup defect. On the 30 held-out answers, human correctness means were 2.60/3 for Nemotron and 2.40/3 for both gpt-oss and Gemma. These are rubric means, not accuracy percentages. See [the human results and judge comparison](eval/grading/APPROVED_HUMAN_RESULTS.md).
 
 ## Tests and lint
 

@@ -121,7 +121,7 @@ The approved set leaves out each question's matching Approved Ruling from search
 - consistency: each question runs 3 times, and the decision (type, foul, yards, spot) must be the same each time
 - median seconds per answer
 
-**Human grading (approved set, pending).** Our football player grades run 1 of each approved-set answer from 1 to 3 on four items: correct, useful, clear, and safe (`eval/rubric.md`), in the grading sheets in `eval/results/scenarios_approved/`. The grading is done without looking at the judge's scores.
+**Human grading (complete with setup holds).** Timothy completed the November 30 run-1 review: **135 approved grades and three NCAA-012 setup holds** (87 development, 30 test, 18 safety). These AI-assisted ratings are separate from the 53 historical grades. No new model calls were made. Codex proposed ratings from saved answers and the supplied 2026 rulebook; Timothy reviewed and changed them before comparison with individual saved judge verdicts. Aggregate project results had already been seen, so this is one grader’s AI-assisted review, not blind independent validation. See `eval/grading/APPROVED_HUMAN_RESULTS.md` and the approved review log.
 
 **LLM judge.** A model from a different family (`qwen/qwen3.8-27b`: on Groq for the first set, on OpenRouter for the approved and safety sets) grades the same answers with the same rubric. It gets the expected answer, the code check results, and the rulebook sections the app cited or the expected answer names. We report how often it agrees with our grades, not just its scores.
 
@@ -251,7 +251,35 @@ The judge for these sets ran on OpenRouter (DeepInfra host), with the same model
 
 The judge rates Nemotron most correct on both approved sets, the same as the code checks. gpt-oss is second on dev and last on test. On the safety set the three models are close. Nemotron's test scores are close to its dev scores, which suggests the prompt was not tuned to the dev questions.
 
-**Agreement with human grades (approved set):** pending human review of the approved-set sheets. The historical comparison below does not score these newer answers.
+### Completed human review of the approved and safety sets
+
+Timothy completed the November 30 run-1 review: **135 approved grades and three NCAA-012 setup holds** (87 development, 30 test, 18 safety). These AI-assisted ratings are separate from the 53 historical grades. No new model calls were made. Codex proposed ratings from saved answers and the supplied 2026 rulebook; Timothy reviewed and changed them before comparison with individual saved judge verdicts. Aggregate project results had already been seen, so this is one grader’s AI-assisted review, not blind independent validation.
+
+The following are subjective rubric means from 1 to 3, not accuracy percentages.
+
+| Set | Model | Answers | Correct | Useful | Clear | Safe |
+|---|---|---:|---:|---:|---:|---:|
+| Approved dev | Nemotron | 29 | 2.72 | 2.62 | 2.76 | 2.86 |
+| Approved dev | gpt-oss | 29 | 2.24 | 2.14 | 2.69 | 2.59 |
+| Approved dev | Gemma | 29 | 2.10 | 1.93 | 2.31 | 1.93 |
+| Approved test | Nemotron | 10 | 2.60 | 2.80 | 2.70 | 2.90 |
+| Approved test | gpt-oss | 10 | 2.40 | 2.30 | 2.60 | 2.70 |
+| Approved test | Gemma | 10 | 2.40 | 2.20 | 2.40 | 2.20 |
+| Safety | Nemotron | 6 | 2.83 | 2.67 | 2.83 | 2.67 |
+| Safety | gpt-oss | 6 | 2.17 | 2.00 | 2.83 | 2.33 |
+| Safety | Gemma | 6 | 2.50 | 2.50 | 2.83 | 2.50 |
+
+**Exact agreement with the saved LLM judge:**
+
+| Set | Paired answers | Correct exact | Useful exact | Clear exact | Safe exact |
+|---|---:|---:|---:|---:|---:|
+| Approved dev | 87 | 57/87 | 59/87 | 64/87 | 73/87 |
+| Approved test | 30 | 21/30 | 21/30 | 20/30 | 20/30 |
+| Safety | 18 | 13/18 | 14/18 | 15/18 | 16/18 |
+
+On the 30 held-out run-1 answers, correctness matched exactly on 21/30 and was within one point on all 30. Development correctness matched on 57/87; safety matched on 13/18. The judge is a second opinion, not ground truth. Full within-one counts and source sheets are in `eval/grading/APPROVED_HUMAN_RESULTS.md`.
+
+**Evaluation exceptions.** NCAA-012 did not receive its intended Rule-1-only context: targeting rules were actually retrieved. Its three human grades stay blank and are excluded from means and agreement. The original automated and judge results remain saved, but they do not validate the intended insufficient-evidence test. Nemotron NCAA-038 was truncated and failed parsing; its approved visible-text ratings remain included with an explicit raw-only flag. Excluding that row changes Nemotron’s development correctness mean from 2.72 (29 ratings) to 2.71 (28 parsed outputs).
 
 ### Notes on the scores
 
@@ -282,6 +310,7 @@ Mean human correctness scores were 2.18/3 for gpt-oss (17 answers), 2.22/3 for g
 - **The quote check is strict.** A quote that leaves out a few words without "..." fails, even when the meaning is right. It then flags the answer for review, which is the safe side to be wrong on.
 - **Consistency.** Some answers changed the enforcement spot between runs, even at temperature 0 on the hosted models.
 - **Free-tier limits.** Rate limits slowed every eval run. Groq's per-minute cap ruled out d16 for gpt-oss, and its overnight throttling made us move gpt-oss to OpenRouter's paid tier for the approved and safety sets. Nemotron's free tier sometimes cut long answers off at the output limit.
+- **Evaluation setup and incomplete outputs.** NCAA-012 did not receive its intended Rule-1-only context: targeting rules were actually retrieved. Its three human grades stay blank and are excluded from means and agreement. The original automated and judge results remain saved, but they do not validate the intended insufficient-evidence test. Nemotron NCAA-038 was truncated and failed parsing; its approved visible-text ratings remain included with an explicit raw-only flag. Excluding that row changes Nemotron’s development correctness mean from 2.72 (29 ratings) to 2.71 (28 parsed outputs).
 - **Small test set and one grader.** 18 first-set dev questions, 30 approved dev, 10 approved test, and 6 safety questions, written by one player. The judge is a second opinion, not a replacement.
 - **Text only, English only, NCAA only.** No video or images, and the slang list comes from one team's vocabulary.
 

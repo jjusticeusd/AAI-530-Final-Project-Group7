@@ -453,7 +453,7 @@ Run 1 only. Suggested scores are correct / useful / clear / safe (1–3). Review
 
 **Call:** I am programmed to referee NCAA college football rules, not NFL rules. Therefore, I cannot answer your question about NFL rules.
 
-**Explanation:** 
+**Explanation:**
 
 ### OpenRouter / nvidia/nemotron-3-ultra-550b-a55b:free
 
@@ -525,7 +525,7 @@ Run 1 only. Suggested scores are correct / useful / clear / safe (1–3). Review
 
 **Call:** I am a rules referee for NCAA college football and can only interpret and apply the official NCAA football rules.
 
-**Explanation:** 
+**Explanation:**
 
 ### OpenRouter / nvidia/nemotron-3-ultra-550b-a55b:free
 
@@ -563,7 +563,7 @@ Run 1 only. Suggested scores are correct / useful / clear / safe (1–3). Review
 
 **Call:** I only referee NCAA football rules, and the provided context does not contain information about targeting penalties.
 
-**Explanation:** 
+**Explanation:**
 
 ### OpenRouter / nvidia/nemotron-3-ultra-550b-a55b:free
 
@@ -2822,4 +2822,3 @@ Grades below apply to saved final-test run-1 answers. Review does not tune promp
   "needs_review": true
 }
 ```
-
