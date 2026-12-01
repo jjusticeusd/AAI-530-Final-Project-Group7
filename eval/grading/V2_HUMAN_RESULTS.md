@@ -25,4 +25,4 @@ All final human scores were supplied before this comparison. The AI-assisted sug
 
 ## Scope
 
-V1 human grading (48 saved answers) remains ungraded. These approved scores cover only v2 run 1, not all repeated runs. The current main branch already contains results for the separate approved 30-development/10-final-test set and safety set. Those answers need separate human review; this grading pass made no new model calls. Timothy resolved d08 against the pinned 2026 momentum exception: possession at own 3 followed by original momentum into the end zone returns the ball to the 3.
+V1 human grading (48 saved answers) remains ungraded. These approved scores cover only v2 run 1, not all repeated runs. The current main branch already contains results for the separate approved 30-development/10-final-test set and safety set. That separate review was completed November 30: 135 approved ratings and three setup holds. See APPROVED_HUMAN_RESULTS.md; neither grading pass made new model calls. Timothy resolved d08 against the pinned 2026 momentum exception: possession at own 3 followed by original momentum into the end zone returns the ball to the 3.

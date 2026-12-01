@@ -7,7 +7,6 @@ from pathlib import Path
 from dotenv import load_dotenv
 from run_eval import EVAL, SCENARIOS, load, quote_found, split
 
-from referee.backends import ask, backend
 from referee.retrieve import load_chunks
 from referee.ruling import parse, with_penalties
 
@@ -75,6 +74,8 @@ def scores(text):
 
 
 def judge(path, scenarios, chunks, label, pause):
+    from referee.backends import ask, backend
+
     out = path.parent / f"judge_{path.stem}.jsonl"
     done = {r["id"] for r in load(out)}
     send = backend(label)

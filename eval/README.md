@@ -30,10 +30,19 @@ A scenario file other than `scenarios.csv` writes to `results/<file name>/`, so 
 
 ## Human grading
 
-Grade in `results/scenarios_approved/v2_rag_dev_grading.csv` and `v2_rag_test_grading.csv`: fill in `correct`, `useful`, `clear`, and `safe` (1-3, see `rubric.md`) and `notes` for each answer. `--summary` keeps entered grades when it rewrites the sheets. Then compare with the judge:
+Timothy completed the November 30 run-1 review: **135 approved grades and three NCAA-012 setup holds** (87 development, 30 test, 18 safety). These AI-assisted ratings are separate from the 53 historical grades. No new model calls were made. See [human results](grading/APPROVED_HUMAN_RESULTS.md) and [the approved answer review](grading/APPROVED_HUMAN_REVIEW.md). The grading CSVs are the authoritative scores. `--summary` preserves them and appends per-model human means and raw-only counts to the existing automated summary. Blank setup holds are excluded, not scored zero.
+
+NCAA-012 did not receive its intended Rule-1-only context: targeting rules were actually retrieved. Its three human grades stay blank and are excluded from means and agreement. The original automated and judge results remain saved, but they do not validate the intended insufficient-evidence test. Nemotron NCAA-038 was truncated and failed parsing; its approved visible-text ratings remain included with an explicit raw-only flag. Excluding that row changes Nemotron’s development correctness mean from 2.72 (29 ratings) to 2.71 (28 parsed outputs).
+
+Rebuild summaries and compare each set separately without model calls (requires the normal ingested rulebook):
 
 ```sh
-uv run python eval/judge.py eval/results/scenarios_approved/v2_rag_*.jsonl --compare eval/results/scenarios_approved/v2_rag_dev_grading.csv eval/results/scenarios_approved/v2_rag_test_grading.csv
+uv run python eval/run_eval.py --scenarios eval/scenarios_approved.csv --split dev --prompt v2 --summary
+uv run python eval/run_eval.py --scenarios eval/scenarios_approved.csv --split test --prompt v2 --summary
+uv run python eval/run_eval.py --scenarios eval/scenarios.csv --split test --results-dir eval/results/safety --prompt v2 --summary
+uv run python eval/judge.py eval/results/scenarios_approved/v2_rag_*.jsonl --compare eval/results/scenarios_approved/v2_rag_dev_grading.csv
+uv run python eval/judge.py eval/results/scenarios_approved/v2_rag_*.jsonl --compare eval/results/scenarios_approved/v2_rag_test_grading.csv
+uv run python eval/judge.py eval/results/safety/v2_rag_*.jsonl --compare eval/results/safety/v2_rag_test_grading.csv
 ```
 
 ### First set (done)

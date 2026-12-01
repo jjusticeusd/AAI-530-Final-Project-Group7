@@ -8,8 +8,6 @@ from pathlib import Path
 
 from dotenv import load_dotenv
 
-from referee import backends
-from referee.backends import ask, available, backend
 from referee.retrieve import load_chunks
 from referee.ruling import (
     CONTEXTS,
@@ -119,6 +117,8 @@ def load(path):
 
 
 def run(label, scenarios, chunks, prompt, runs, context):
+    from referee.backends import ask, backend
+
     path = RESULTS / f"{prompt}_{context}_{slug(label)}.jsonl"
     done = {(r["id"], r["run"]) for r in load(path)}
     send = backend(label)
@@ -168,12 +168,45 @@ def rate(values):
     return f"{sum(values)}/{len(values)}" if values else "-"
 
 
+def human_summary(grading, parsed):
+    """Summarize completed ratings without treating blank grades as zeros."""
+    items = GRADES[:4]
+    complete = [g for g in grading if all(g[k] in {"1", "2", "3"} for k in items)]
+    if not complete:
+        return ""
+    lines = [
+        "## Human ratings, run 1",
+        "",
+        "Rubric means range from 1 to 3; they are not accuracy percentages. "
+        "Ungraded rows are excluded. Raw-only grades assess visible text when "
+        "the saved answer failed to parse; they do not establish a usable app output.",
+        "",
+        "| Model | Graded / available | correct | useful | clear | safe | Raw-only graded |",
+        "|---|---:|---:|---:|---:|---:|---:|",
+    ]
+    for model in sorted({g["model"] for g in grading}):
+        group = [g for g in complete if g["model"] == model]
+        available = sum(g["model"] == model for g in grading)
+        means = [
+            f"{sum(int(g[k]) for g in group) / len(group):.2f}" if group else "-"
+            for k in items
+        ]
+        raw_only = sum((g["model"], g["id"]) not in parsed for g in group)
+        lines.append(
+            f"| {model} | {len(group)}/{available} | "
+            + " | ".join(means)
+            + f" | {raw_only} |"
+        )
+    return "\n".join(lines)
+
+
 def summarize(prompt, context, name, scenarios):
     lines = [
         "| Model | " + " | ".join(CHECKS) + " | consistent | median s |",
         "|" + "---|" * (len(CHECKS) + 3),
     ]
     grading = []
+    parsed = set()
     chunks = load_chunks()
     for path in sorted(RESULTS.glob(f"{prompt}_{context}_*.jsonl")):
         rows = [r for r in load(path) if r["id"] in scenarios]
@@ -182,6 +215,8 @@ def summarize(prompt, context, name, scenarios):
         for r in rows:
             r["quote_found"] = quote_found(r, scenarios[r["id"]], chunks)
             r["checks"] = score(scenarios[r["id"]], r)
+            if r["run"] == 1 and r["ruling"] is not None:
+                parsed.add((r["model"], r["id"]))
         by_id = defaultdict(list)
         for r in rows:
             by_id[r["id"]].append(r)
@@ -215,9 +250,6 @@ def summarize(prompt, context, name, scenarios):
             if r["run"] == 1
         ]
     table = "\n".join(lines)
-    (RESULTS / f"{prompt}_{context}_{name}_summary.md").write_text(
-        table + "\n", encoding="utf-8"
-    )
     sheet = RESULTS / f"{prompt}_{context}_{name}_grading.csv"
     if sheet.exists():
         with open(sheet, newline="", encoding="utf-8") as f:
@@ -227,9 +259,14 @@ def summarize(prompt, context, name, scenarios):
             g.update({k: old.get(k, "") for k in GRADES})
     if grading:
         with open(sheet, "w", newline="", encoding="utf-8") as f:
-            writer = csv.DictWriter(f, fieldnames=list(grading[0]))
+            writer = csv.DictWriter(f, fieldnames=list(grading[0]), lineterminator="\n")
             writer.writeheader()
             writer.writerows(grading)
+    if human := human_summary(grading, parsed):
+        table += "\n\n" + human
+    (RESULTS / f"{prompt}_{context}_{name}_summary.md").write_text(
+        table + "\n", encoding="utf-8"
+    )
     print(table)
 
 
@@ -275,9 +312,12 @@ def main():
     with open(args.scenarios, newline="", encoding="utf-8") as f:
         scenarios = [s for s in csv.DictReader(f) if args.split in ("all", s["split"])]
     RESULTS.mkdir(parents=True, exist_ok=True)
-    if args.context != "rag":
-        backends.OLLAMA_NUM_CTX = LONG_CONTEXT_OLLAMA_NUM_CTX
     if not args.summary:
+        from referee import backends
+        from referee.backends import available
+
+        if args.context != "rag":
+            backends.OLLAMA_NUM_CTX = LONG_CONTEXT_OLLAMA_NUM_CTX
         chunks = load_chunks()
         ready = {m.split(" / ")[0] for m in available()}
         for label in args.models or [m for m in MODELS if m.split(" / ")[0] in ready]:
