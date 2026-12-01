@@ -325,7 +325,7 @@ Mean human correctness scores were 2.18/3 for gpt-oss (17 answers), 2.22/3 for g
 - **Accessibility.** Answers use short sentences and give the call first. We did not test the app with a screen reader or other assistive tools.
 - **Intellectual property.** The rulebook belongs to the NCAA. The repo does not include the PDF. Ingest downloads it from the NCAA's public link, and answers quote short passages with the rule number.
 - **Transparency.** Every answer shows its sources, whether the checks passed, and which model answered.
-- **Human oversight.** Our player wrote or approved every expected answer, and we grade the outputs ourselves. We use the LLM judge only alongside our grades, and report how often they agree.
+- **Human oversight.** We wrote or approved every expected answer and grade the outputs ourselves. We use the LLM judge only alongside our grades, and report how often they agree.
 
 ## 10. How we used AI during development
 
