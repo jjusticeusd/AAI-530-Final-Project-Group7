@@ -7,7 +7,7 @@ AAI-530 Final Project, Group 7: Jason Justice and Timothy Hays. Repo: https://gi
 - **What:** a chat app that answers NCAA football rules questions and rules on plays the user describes, citing the 2026 rulebook.
 - **How:** keyword search over 473 rulebook sections, a JSON ruling from the model, and code checks that every cited rule and the quote came from the text the model was given.
 - **Models:** Nemotron (hosted, the default), gpt-oss-120b (hosted), and gemma3:12b (local), compared on the same questions. A fourth model, from a different family, grades the answers.
-- **Results:** on the 10 held-out test questions, Nemotron cited the expected rule most often (20 of 26) and the judge rated it most correct (2.40 of 3). gemma gave the same ruling on all 3 runs every time, and gpt-oss was fastest (about 1 second).
+- **Results:** on the 10 held-out test questions, Nemotron cited the expected rule most often (20 of 26) and was rated most correct by both our grades (2.60 of 3) and the judge (2.40 of 3). gemma gave the same ruling on all 3 runs every time, and gpt-oss was fastest (about 1 second).
 - **Main limits:** when search misses the right rule, the model refuses or reasons from the wrong one. The checks prove where the sources came from, not that the reasoning is right. It is a study aid, not for live games.
 
 ## 1. Purpose and users
