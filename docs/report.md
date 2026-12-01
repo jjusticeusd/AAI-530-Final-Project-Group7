@@ -2,8 +2,6 @@
 
 AAI-530 Final Project, Group 7: Jason Justice and Timothy Hays.
 
-Items in [brackets] are waiting on our human grades.
-
 ## At a glance
 
 - **What:** a chat app that answers NCAA football rules questions and rules on plays the user describes, citing the 2026 rulebook.
@@ -263,7 +261,7 @@ The judge rates Nemotron most correct on both approved sets, the same as the cod
 
 ### Completed human review of the historical development set
 
-Timothy approved all 53 available v2 run-1 answers on November 23, 2026. Codex proposed scores and reasons without reading individual saved judge scores; Timothy reviewed and modified them before comparison. These are AI-assisted human ratings, not fully blind independent ratings. The AI had seen aggregate report results. Groq d16 had no saved answer and was excluded. See `eval/grading/V2_HUMAN_RESULTS.md`.
+Our football player graded all 53 available v2 run-1 answers on November 23, 2026. An AI assistant first proposed scores and reasons without reading the judge's individual scores, and our player reviewed and changed them before the comparison. So these are AI-assisted human grades, not fully blind ones. The assistant had seen the overall results in this report. Groq d16 had no saved answer and was excluded. See `eval/grading/V2_HUMAN_RESULTS.md`.
 
 **Agreement with our v2 human grades (53 paired run-1 answers):**
 
@@ -308,7 +306,7 @@ The assignment is AIAS Level 4, so AI use was part of the plan.
 
 **AI tools:**
 - **Claude (Claude Code):** our coding assistant. It wrote code and drafted docs to our direction, and we reviewed, tested, and edited the results.
-- **Codex:** helped draft the approved questions, check them against the rulebook text, and map our slang phrases to rulebook wording. Our player reviewed and approved every question and answer. One rejected suggestion: the first draft gave offensive pass interference 15 yards, and the 2026 rulebook (Rule 7-3-8) says 10.
+- **Codex:** helped draft the approved questions, check them against the rulebook text, and map our slang phrases to rulebook wording. Our player reviewed and approved every question and answer. One rejected suggestion: the first draft gave offensive pass interference 15 yards, and the 2026 rulebook (Rule 7-3-8) says 10. It also proposed first-pass scores for the 53 development answers; our player reviewed and changed them, and we report those grades as AI-assisted (section 7).
 - **In the app and eval:** the three models above answer questions, and a fourth (qwen3.8-27b) is the judge.
 
 **How we checked, changed, or rejected AI output:**

@@ -1,4 +1,5 @@
 """Protect the approved historical grades from cross-dataset mixups."""
+
 import csv
 import json
 from pathlib import Path
@@ -10,13 +11,16 @@ def test_approved_historical_grades_match_review():
     def rows(path):
         with (ROOT / path).open(newline="", encoding="utf-8") as f:
             return list(csv.DictReader(f))
+
     grades = rows("eval/results/v2_rag_dev_grading.csv")
     review = rows("eval/grading/v2_suggested_review.csv")
     assert len(grades) == len(review) == 53
+
     def keyed(items):
         result = {(r["model"], r["id"]): r for r in items}
         assert len(result) == len(items)
         return result
+
     approved, suggested = keyed(grades), keyed(review)
     assert approved.keys() == suggested.keys()
     for key, row in approved.items():
