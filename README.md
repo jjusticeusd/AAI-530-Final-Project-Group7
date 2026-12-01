@@ -1,6 +1,6 @@
 # NCAA Football Referee
 
-AAI-530 Final Project, Group 7: Jason Justice and Timothy Hays. Repo: https://github.com/jjusticeusd/AAI-530-Final-Project-Group7
+AAI-530 Final Project, Group 7. Repo: https://github.com/jjusticeusd/AAI-530-Final-Project-Group7
 
 Ask an NCAA football rules question or describe a play, and get a ruling that cites rule numbers from the official 2026 NCAA Football Rules and Interpretations. The app searches the rulebook, asks a model for a structured ruling (call, yards, enforcement spot, rules, quote), then checks in code that every cited rule and the quote came from the rulebook text the model was given.
 

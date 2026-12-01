@@ -1,6 +1,6 @@
 # NCAA Football Referee: Project Report
 
-AAI-530 Final Project, Group 7: Jason Justice and Timothy Hays. Repo: https://github.com/jjusticeusd/AAI-530-Final-Project-Group7
+AAI-530 Final Project, Group 7. Repo: https://github.com/jjusticeusd/AAI-530-Final-Project-Group7
 
 ## At a glance
 
