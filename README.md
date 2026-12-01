@@ -10,7 +10,7 @@ A study aid for fans, players, and officials. Not for live games.
 
 ## Results at a glance
 
-The 10 held-out test questions, written and approved by our football player, 3 runs per model:
+The 10 held-out test questions, written and approved by a human expert, 3 runs per model. Counts are per answer, so 6/6 on spot is 2 questions x 3 runs:
 
 | Model | Runs on | Expected rule cited | Spot right | Citations found in the retrieved text | Same ruling all 3 runs | Judge: correct (1-3) | Median seconds |
 |---|---|---|---|---|---|---|---|

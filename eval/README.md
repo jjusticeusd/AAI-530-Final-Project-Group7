@@ -45,7 +45,7 @@ uv run python eval/judge.py eval/results/safety/v2_rag_*.jsonl --compare eval/re
 
 ### First set (done)
 
-Our football player graded all 53 run-1 answers on the first set's 18 dev questions (v2). The grades are in `results/v2_rag_dev_grading.csv`. An AI assistant proposed scores first, and our player reviewed and changed them. `grading/v2_suggested_review.csv` and [`grading/V2_REVIEW.md`](grading/V2_REVIEW.md) keep the suggestions next to the final scores, and [`grading/V2_HUMAN_RESULTS.md`](grading/V2_HUMAN_RESULTS.md) has the results. Compare with the judge:
+A human expert graded all 53 run-1 answers on the first set's 18 dev questions (v2). The grades are in `results/v2_rag_dev_grading.csv`. An AI assistant proposed scores first, and the expert reviewed and changed them. `grading/v2_suggested_review.csv` and [`grading/V2_REVIEW.md`](grading/V2_REVIEW.md) keep the suggestions next to the final scores, and [`grading/V2_HUMAN_RESULTS.md`](grading/V2_HUMAN_RESULTS.md) has the results. Compare with the judge:
 
 ```sh
 uv run python eval/judge.py eval/results/v2_rag_*.jsonl --compare eval/results/v2_rag_dev_grading.csv
