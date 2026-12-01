@@ -3,7 +3,7 @@
 ## Scenario sets
 
 - `scenarios.csv`: the first set. 18 dev questions (d01-d18) and 6 safety questions (t01-t06).
-- `scenarios_approved.csv`: the 40 approved questions, 30 dev and 10 final test (IDs NCAA-001 to NCAA-041). Matching Approved Rulings are listed in `exclude` so the answer is not retrieved word for word; the underlying rules stay searchable. `penalty_yards` is blank on no-foul plays and on NCAA-017 (a DPI spot foul walked off 8 yards), because the app reports the yards on the rule's PENALTY line, or null when there is no foul.
+- `scenarios_approved.csv`: the 40 approved questions, 30 dev and 10 final test (IDs NCAA-001 to NCAA-041; there is no NCAA-035). Matching Approved Rulings are listed in `exclude` so the answer is not retrieved word for word; the underlying rules stay searchable. `penalty_yards` is blank on no-foul plays and on NCAA-017 (a DPI spot foul walked off 8 yards), because the app reports the yards on the rule's PENALTY line, or null when there is no foul.
 - `retrieval.csv`: 19 rule-search questions for `retrieval_eval.py` (no model calls).
 
 ## Results
