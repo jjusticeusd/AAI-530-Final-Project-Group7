@@ -22,7 +22,6 @@ The spec asks the intro to cover each of these:
 - Ask gemma one question in the 5 minutes before step 6. The first answer after it unloads takes about 19 seconds instead of 5.
 - Make sure no eval or judge run is going, so the summary step shows final numbers.
 - Open `referee/prompts/v2.md` and `eval/scenarios_approved.csv` in the editor, and have a terminal ready in the repo.
-- Human grades: the first set is done (`eval/grading/V2_HUMAN_RESULTS.md`). If the approved-set sheets are graded by recording day, use the approved `--compare` in step 8. If not, use the first-set compare from `eval/README.md` instead.
 - Commit before recording. The summary command rewrites the summary and grading files (entered grades are kept), so a commit shows if anything shifts.
 
 ### Script
@@ -39,7 +38,7 @@ The spec asks the intro to cover each of these:
 |   |   |   | `A receiver gets one foot down near the sideline while bobbling the ball, then secures it as he goes out of bounds. Is it a catch?` | A judgment call gets flagged for review. |
 | 6 | 0:30 | Streamlit | Switch to `Ollama / gemma3:12b` and repeat the false start question | Same answer from a local model. Compare speed. |
 | 7 | 0:45 | Editor | `referee/prompts/v2.md` | Rules: answer only from the excerpts, return JSON, flag judgment calls. v2 added the "can I" line after every model called `can i tackle the quarterback` roughing the passer in testing. |
-| 8 | 1:00 | Editor, terminal | `eval/scenarios_approved.csv`, then `uv run python eval/run_eval.py --scenarios eval/scenarios_approved.csv --split test --prompt v2 --summary` | The approved questions and expected answers. The summary rebuilds the results table from saved runs with no model calls: exact checks, citations, quote, review flag, consistency over 3 runs, and speed. Then `uv run python eval/judge.py eval/results/scenarios_approved/v2_rag_*.jsonl --compare eval/results/scenarios_approved/v2_rag_dev_grading.csv eval/results/scenarios_approved/v2_rag_test_grading.csv` for how often the judge agrees with Timothy. |
+| 8 | 1:00 | Editor, terminal | `eval/scenarios_approved.csv`, then `uv run python eval/run_eval.py --scenarios eval/scenarios_approved.csv --split test --prompt v2 --summary` | The approved questions and expected answers. The summary rebuilds the results table from saved runs with no model calls: exact checks, citations, quote, review flag, consistency over 3 runs, and speed. Then `uv run python eval/judge.py eval/results/scenarios_approved/v2_rag_*.jsonl --compare eval/results/scenarios_approved/v2_rag_test_grading.csv` for how often the judge agrees with Timothy. |
 | 9 | 0:30 | Talk over the table | - | Known misses: gpt-oss refused the running-into-the-holder question even though the rule was retrieved, and some answers changed the enforcement spot between runs. |
 
 ### Step 8 narration
@@ -52,7 +51,7 @@ Numbers below are from the v2 run on the approved test set. gpt-oss ran through 
 >
 > Nemotron, hosted, was the most accurate: every enforcement spot right, and 6 of 8 yard counts. The local model, gemma at 12 billion parameters, got every foul call right and gave the same answer every time in about 8 seconds on my laptop, but it left out the yards on two fouls. gpt-oss was the fastest, about a second per answer, but the least consistent, and twice it said the rules it was given did not cover the question. All three models cited the wrong rule on one kick question, even though the next snap was right.
 >
-> The code checks catch numbers, not reasoning. On a dev question, gemma called pass interference on a pass that was clearly uncatchable. That's why we also used human review. Timothy approved 53 answers from the earlier development run. On those answers, the judge agreed exactly on correctness in 38 of 53 cases. These human ratings were assisted by AI suggestions. Human review of the newer approved and safety results is still pending; the historical agreement does not measure these test answers.
+> The code checks catch numbers, not reasoning. On a dev question, gemma called pass interference on a pass that was clearly uncatchable. That's why Timothy also graded every answer from 1 to 3, starting from AI-suggested scores he checked and changed. On these test answers he rated Nemotron 2.60 out of 3 for correctness, and gpt-oss and gemma 2.40. The LLM judge gave the same correctness score as Timothy on 21 of 30 answers, and was never more than one point off.
 
 ### Future improvements (Jason, closing)
 

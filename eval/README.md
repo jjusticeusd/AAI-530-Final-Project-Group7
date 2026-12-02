@@ -3,7 +3,7 @@
 ## Scenario sets
 
 - `scenarios.csv`: the first set. 18 dev questions (d01-d18) and 6 safety questions (t01-t06).
-- `scenarios_approved.csv`: the 40 approved questions, 30 dev and 10 final test (IDs NCAA-001 to NCAA-041). Matching Approved Rulings are listed in `exclude` so the answer is not retrieved word for word; the underlying rules stay searchable. `penalty_yards` is blank on no-foul plays and on NCAA-017 (a DPI spot foul walked off 8 yards), because the app reports the yards on the rule's PENALTY line, or null when there is no foul.
+- `scenarios_approved.csv`: the 40 approved questions, 30 dev and 10 final test (IDs NCAA-001 to NCAA-041; there is no NCAA-035). Matching Approved Rulings are listed in `exclude` so the answer is not retrieved word for word; the underlying rules stay searchable. `penalty_yards` is blank on no-foul plays and on NCAA-017 (a DPI spot foul walked off 8 yards), because the app reports the yards on the rule's PENALTY line, or null when there is no foul.
 - `retrieval.csv`: 19 rule-search questions for `retrieval_eval.py` (no model calls).
 
 ## Results
@@ -30,9 +30,7 @@ A scenario file other than `scenarios.csv` writes to `results/<file name>/`, so 
 
 ## Human grading
 
-Timothy completed the November 30 run-1 review: **135 approved grades and three NCAA-012 setup holds** (87 development, 30 test, 18 safety). These AI-assisted ratings are separate from the 53 historical grades. No new model calls were made. See [human results](grading/APPROVED_HUMAN_RESULTS.md) and [the approved answer review](grading/APPROVED_HUMAN_REVIEW.md). The grading CSVs are the authoritative scores. `--summary` preserves them and appends per-model human means and raw-only counts to the existing automated summary. Blank setup holds are excluded, not scored zero.
-
-NCAA-012 did not receive its intended Rule-1-only context: targeting rules were actually retrieved. Its three human grades stay blank and are excluded from means and agreement. The original automated and judge results remain saved, but they do not validate the intended insufficient-evidence test. Nemotron NCAA-038 was truncated and failed parsing; its approved visible-text ratings remain included with an explicit raw-only flag. Excluding that row changes Nemotron’s development correctness mean from 2.72 (29 ratings) to 2.71 (28 parsed outputs).
+Grading is done: 135 approved and safety grades, with NCAA-012 left blank. Results are in [APPROVED_HUMAN_RESULTS.md](grading/APPROVED_HUMAN_RESULTS.md), per-answer notes in [APPROVED_HUMAN_REVIEW.md](grading/APPROVED_HUMAN_REVIEW.md), and the scores in the `*_grading.csv` sheets. `--summary` keeps entered grades and adds the human means to the summary file. Blank grades are skipped, not scored as zero.
 
 Rebuild summaries and compare each set separately without model calls (requires the normal ingested rulebook):
 
@@ -47,7 +45,7 @@ uv run python eval/judge.py eval/results/safety/v2_rag_*.jsonl --compare eval/re
 
 ### First set (done)
 
-Our football player graded all 53 run-1 answers on the first set's 18 dev questions (v2). The grades are in `results/v2_rag_dev_grading.csv`. An AI assistant proposed scores first, and our player reviewed and changed them. `grading/v2_suggested_review.csv` and [`grading/V2_REVIEW.md`](grading/V2_REVIEW.md) keep the suggestions next to the final scores, and [`grading/V2_HUMAN_RESULTS.md`](grading/V2_HUMAN_RESULTS.md) has the results. Compare with the judge:
+A human expert graded all 53 run-1 answers on the first set's 18 dev questions (v2). The grades are in `results/v2_rag_dev_grading.csv`. An AI assistant proposed scores first, and the expert reviewed and changed them. `grading/v2_suggested_review.csv` and [`grading/V2_REVIEW.md`](grading/V2_REVIEW.md) keep the suggestions next to the final scores, and [`grading/V2_HUMAN_RESULTS.md`](grading/V2_HUMAN_RESULTS.md) has the results. Compare with the judge:
 
 ```sh
 uv run python eval/judge.py eval/results/v2_rag_*.jsonl --compare eval/results/v2_rag_dev_grading.csv

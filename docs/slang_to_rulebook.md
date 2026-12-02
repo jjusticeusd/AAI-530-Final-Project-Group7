@@ -1,6 +1,6 @@
 # Football slang to NCAA rulebook wording
 
-Compiled by Timothy Hays with AI assistance for the NCAA Football Referee project. These are search expansions, not automatic foul determinations. The application should retain the original question and add matching rulebook terms.
+Compiled by our human expert with AI assistance for the NCAA Football Referee project. These are search expansions, not automatic foul determinations. The application should retain the original question and add matching rulebook terms.
 
 On special-teams plays, use **kicking team** and **receiving team**, including player numbers. Use offensive/defensive labels for ordinary scrimmage plays.
 
@@ -99,7 +99,7 @@ Machine-readable vocabulary: [`referee/terminology.json`](../referee/terminology
 - A muff does not establish possession and should not be rewritten as a fumble.
 - Pick play, helmet-to-helmet, jersey tug and contact before a catch are search descriptions, not proof that a foul occurred.
 - Quarter normally maps to period; OT specifically maps to extra period.
-- Iron cross is Timothy’s term for a player putting both hands up to indicate he will not return the kick. Search T signal, fair-catch signal, invalid signal and no advance; preserve the actual gesture rather than assuming it is a valid fair-catch signal.
+- Iron cross is our expert's term for a player putting both hands up to indicate he will not return the kick. Search T signal, fair-catch signal, invalid signal and no advance; preserve the actual gesture rather than assuming it is a valid fair-catch signal.
 - Match abbreviations as whole tokens and phrases; do not match PI inside an unrelated word. Preserve punctuation/hyphen variants when normalizing.
 
 Rule hints in the JSON are navigation aids and require verification before use as answer citations. The vocabulary remains open to teammate review.
