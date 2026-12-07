@@ -2,6 +2,8 @@
 
 AAI-530 Final Project, Group 7. Repo: https://github.com/jjusticeusd/AAI-530-Final-Project-Group7
 
+Presentation and demo video: https://www.youtube.com/watch?v=vSaPpIsm3YY
+
 Ask an NCAA football rules question or describe a play, and get a ruling that cites rule numbers from the official 2026 NCAA Football Rules and Interpretations. The app searches the rulebook, asks a model for a structured ruling (call, yards, enforcement spot, rules, quote), then checks in code that every cited rule and the quote came from the rulebook text the model was given.
 
 A study aid for fans, players, and officials. Not for live games.
@@ -24,7 +26,7 @@ Section 7 of the [report](docs/report.md) has every result, including the safety
 
 - [`docs/report.md`](docs/report.md): what we built, how it works, results, limitations, ethics, and how we used AI.
 - [`docs/appendix.md`](docs/appendix.md): every prompt version, the test cases, the evaluation criteria, and selected outputs.
-- [`docs/presentation.md`](docs/presentation.md): presentation outline and demo script.
+- [Presentation and demo video](https://www.youtube.com/watch?v=vSaPpIsm3YY): the recorded presentation and demo.
 - [`eval/results/`](eval/results/): every saved model answer and the summary tables ([map of the folders](eval/README.md#results)).
 - [`docs/images/`](docs/images/): app screenshots.
 
